@@ -50,6 +50,7 @@ import {
   type LeaseAgreementInsert,
 } from '../../services/leaseService';
 import { LeaveLicenseGeneratorModal } from '../monetization/LeaveLicenseGeneratorModal';
+import { TrustBadgeStrip } from '../TrustBadgeStrip';
 import {
   playMessageSent,
   playMessageReceived,
@@ -765,22 +766,15 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
                   className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-cover border border-[#E9EBE6]"
                 />
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-base font-serif font-bold text-[#243B35]">
                       {activeSummary.partnerProfile.name}
                     </h3>
-                    <span title="Verified Resident">
-                      <ShieldCheck className="w-4 h-4 text-[#345348]" />
-                    </span>
-                    {activePartnerProfile?.verified_institution && (
-                      <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-[#14221E] bg-[#DCE7DC]/95 border border-white/20 flex items-center gap-1 shrink-0"
-                        title={`Verified at ${activePartnerProfile.verified_institution}`}
-                      >
-                        <GraduationCap className="w-3.5 h-3.5 text-[#345348]" strokeWidth={1.65} />
-                        <span className="truncate max-w-[120px]">Verified · {activePartnerProfile.verified_institution}</span>
-                      </span>
-                    )}
+                    <TrustBadgeStrip
+                      identityVerified={Boolean(activePartnerProfile?.identity_verified ?? activePartnerProfile?.is_verified ?? true)}
+                      verifiedInstitution={activePartnerProfile?.verified_institution}
+                      compact
+                    />
                     {compat && (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCE7DC] text-[#345348]">
                         {compat.overall}% Match
@@ -1367,6 +1361,13 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
               <MapPin className="w-3.5 h-3.5 text-[#345348]" />
               {activePartnerProfile.locality}, {activePartnerProfile.city}
             </p>
+            <div className="flex justify-center mt-2.5">
+              <TrustBadgeStrip
+                identityVerified={Boolean(activePartnerProfile?.identity_verified ?? activePartnerProfile?.is_verified ?? true)}
+                verifiedInstitution={activePartnerProfile?.verified_institution}
+                compact
+              />
+            </div>
           </div>
 
           {/* Compatibility Breakdown */}

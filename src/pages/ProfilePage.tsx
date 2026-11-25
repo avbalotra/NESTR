@@ -31,6 +31,7 @@ import { profileService, type ProfileRow, type LifestyleRow } from '../services/
 import { matchingService } from '../services/matchingService';
 import { ResidentDossierCard } from '../components/discovery/ResidentDossierCard';
 import { InstitutionalVerificationCard } from '../components/profile/InstitutionalVerificationCard';
+import { TrustBadgeStrip } from '../components/TrustBadgeStrip';
 import { playNotificationChime } from '../utils/soundEffects';
 
 const ProfilePage: React.FC = () => {
@@ -232,6 +233,13 @@ const ProfilePage: React.FC = () => {
                     Zero simulated profiles · Verified Pune resident
                   </span>
                 </div>
+              </div>
+
+              <div className="pt-2.5 pb-2 border-t border-[#E9EBE6]">
+                <TrustBadgeStrip
+                  identityVerified={Boolean(profile.identity_verified ?? profile.is_verified)}
+                  verifiedInstitution={profile.verified_institution}
+                />
               </div>
 
               <div className="space-y-2 text-xs pt-2 border-t border-[#E9EBE6]">

@@ -13,7 +13,10 @@ import {
   ArrowUpRight,
   GraduationCap,
   Zap,
+  Lock,
+  Clock,
 } from 'lucide-react';
+import TrustBadgeStrip from '../TrustBadgeStrip';
 import type { ProfileRow, LifestyleRow } from '../../services/profileService';
 import type { CompatibilityReport } from '../../services/matchingService';
 import { calculateCompatibility } from '../../utils/compatibility';
@@ -95,14 +98,17 @@ export const ResidentDossierCard: React.FC<ResidentDossierCardProps> = ({
   const overallScore = typeof compat.overall === 'number' ? compat.overall : 88;
 
   // Resolve 6 photos (real resident uploads with fallback)
-  const photos =
-    profile.photos && profile.photos.length > 0
-      ? profile.photos
+  const rawPhotos: string[] =
+    (profile as any).photo_urls && (profile as any).photo_urls.filter(Boolean).length > 0
+      ? (profile as any).photo_urls.filter(Boolean)
+      : profile.photos && profile.photos.filter(Boolean).length > 0
+      ? profile.photos.filter(Boolean)
       : [
           (profile as ResidentCardData).imageUrl ||
             profile.image_url ||
             'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
         ];
+  const photos = rawPhotos.filter(Boolean);
 
   const totalPhotos = photos.length;
   const currentPhoto = photos[activePhotoIndex] || photos[0];
@@ -241,29 +247,74 @@ export const ResidentDossierCard: React.FC<ResidentDossierCardProps> = ({
         <div className="absolute inset-0 bg-gradient-to-t from-[#14221E]/95 via-[#14221E]/75 to-transparent" />
       </div>
 
+      {/* Tap Zones: Left 35% for Prev, Right 65% for Next (Instagram/Hinge Style) */}
+      {totalPhotos > 1 && (
+        <div className="absolute inset-x-0 top-14 bottom-44 z-15 flex pointer-events-auto select-none">
+          <div
+            className="w-[35%] h-full cursor-pointer"
+            onClick={(e) => {
+              e.stopPropagation();
+              playTap();
+              setActivePhotoIndex(prev => (prev > 0 ? prev - 1 : totalPhotos - 1));
+            }}
+            title="Previous photo (Tap left)"
+          />
+          <div
+            className="w-[65%] h-full cursor-pointer"
+            onClick={(e) => {
+              e.stopPropagation();
+              playTap();
+              setActivePhotoIndex(prev => (prev + 1) % totalPhotos);
+            }}
+            title="Next photo (Tap right)"
+          />
+        </div>
+      )}
+
+      {/* Story Progress Dots (Top of Card) */}
+      {totalPhotos > 1 && (
+        <div className="relative z-20 px-5 pt-3.5 pb-0 flex items-center gap-1">
+          {photos.map((_, pIdx) => (
+            <button
+              key={pIdx}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                playTap();
+                setActivePhotoIndex(pIdx);
+              }}
+              className="flex-1 py-1 group/dot focus:outline-none cursor-pointer"
+              title={`Photo ${pIdx + 1} of ${totalPhotos}`}
+            >
+              <div
+                className={`h-1 rounded-full transition-all duration-200 ${
+                  pIdx === activePhotoIndex
+                    ? 'bg-[#F8F7F3] shadow-sm'
+                    : 'bg-white/35 hover:bg-white/60'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* ========================================================= */}
       {/* TOP HEADER CONTROLS (Counter + Verified Status Pill)      */}
       {/* ========================================================= */}
-      <div className="relative z-10 p-5 flex items-center justify-between">
+      <div className="relative z-10 p-5 pt-2 flex items-center justify-between">
         <div className="flex flex-wrap items-center gap-1.5 max-w-[80%]">
           {((profile as any).has_urgency_pass || (profile as any).is_priority) && (
-            <div className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-[#DCE7DC] bg-[#14221E] shadow-minimal-xs flex items-center gap-1 border border-[#345348]/40 shrink-0">
-              <Zap className="w-3.5 h-3.5 text-[#DCE7DC]" strokeWidth={2} />
+            <div className="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#DCE7DC] bg-[#14221E] shadow-minimal-xs flex items-center gap-1 border border-[#345348]/40 shrink-0">
+              <Zap className="w-3 h-3 text-[#DCE7DC]" strokeWidth={2} />
               <span>Priority Move-In</span>
             </div>
           )}
-          {isVerified && (
-            <div className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-[#14221E] bg-[#DCE7DC]/95 backdrop-blur-md shadow-minimal-xs flex items-center gap-1 border border-white/20 shrink-0">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#345348]" strokeWidth={1.65} />
-              <span>Verified Resident</span>
-            </div>
-          )}
-          {(profile as any).verified_institution && (
-            <div className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-[#14221E] bg-[#DCE7DC]/95 backdrop-blur-md shadow-minimal-xs flex items-center gap-1 border border-white/20 shrink-0" title={`Verified at ${(profile as any).verified_institution}`}>
-              <GraduationCap className="w-3.5 h-3.5 text-[#345348]" strokeWidth={1.65} />
-              <span className="truncate max-w-[120px]">Verified · {(profile as any).verified_institution}</span>
-            </div>
-          )}
+          <TrustBadgeStrip
+            identityVerified={Boolean((profile as any).identity_verified || isVerified)}
+            verifiedInstitution={(profile as any).verified_institution}
+            isOwnerPending={Boolean(user?.id && profile.id === user.id && !((profile as any).identity_verified || isVerified))}
+            compact
+          />
           <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-medium text-white/90 bg-black/40 backdrop-blur-md border border-white/15 tabular-nums shrink-0">
             {activePhotoIndex + 1} / {totalPhotos}
           </span>

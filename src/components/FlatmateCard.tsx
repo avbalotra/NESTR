@@ -17,6 +17,7 @@ import {
   GraduationCap,
   Zap,
 } from 'lucide-react';
+import TrustBadgeStrip from './TrustBadgeStrip';
 import { useAuth } from '../context/AuthContext';
 import { calculateCompatibility } from '../utils/compatibility';
 import { matchingService } from '../services/matchingService';
@@ -92,15 +93,18 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
     }
   );
 
-  // Resolve 6 photos
-  const photos =
-    profile.photos && profile.photos.length > 0
-      ? profile.photos
+  // Resolve 6 photos from photo_urls, photos, or fallback
+  const rawPhotos: string[] =
+    (profile as any).photo_urls && (profile as any).photo_urls.filter(Boolean).length > 0
+      ? (profile as any).photo_urls.filter(Boolean)
+      : profile.photos && profile.photos.filter(Boolean).length > 0
+      ? profile.photos.filter(Boolean)
       : [
           (profile as ResidentCardData).imageUrl ||
             (profile as ProfileRow).image_url ||
             'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
         ];
+  const photos = rawPhotos.filter(Boolean);
 
   const totalPhotos = photos.length;
   const activePhoto = photos[currentPhotoIdx] || photos[0];
@@ -256,11 +260,63 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
                 className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
               />
 
+              {/* Tap Zones: Left 35% for Prev, Right 65% for Next (Instagram/Hinge Style) */}
+              {totalPhotos > 1 && (
+                <div className="absolute inset-0 z-20 flex pointer-events-auto select-none">
+                  <div
+                    className="w-[35%] h-[75%] cursor-pointer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handlePrevPhoto(e);
+                    }}
+                    title="Previous photo"
+                  />
+                  <div
+                    className="w-[65%] h-[75%] cursor-pointer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleNextPhoto(e);
+                    }}
+                    title="Next photo"
+                  />
+                </div>
+              )}
+
               {/* Scrim Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
+
+              {/* Story Progress Dots (Top of Card) */}
+              {totalPhotos > 1 && (
+                <div className="absolute top-2.5 inset-x-3 z-30 flex items-center gap-1">
+                  {photos.map((_, pIdx) => (
+                    <button
+                      key={pIdx}
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        playTap();
+                        setCurrentPhotoIdx(pIdx);
+                      }}
+                      className="flex-1 py-1 group/dot focus:outline-none cursor-pointer"
+                      title={`Photo ${pIdx + 1} of ${totalPhotos}`}
+                    >
+                      <div
+                        className={`h-1 rounded-full transition-all duration-200 ${
+                          pIdx === currentPhotoIdx
+                            ? 'bg-[#F8F7F3] shadow-sm'
+                            : 'bg-white/35 hover:bg-white/60'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {/* Photo Counter Badge (Top Left) */}
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold text-white bg-black/40 backdrop-blur-md shadow-minimal-xs border border-white/20">
+              <div className="absolute top-6 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-black/45 backdrop-blur-md shadow-minimal-xs border border-white/20">
                 <span>{currentPhotoIdx + 1} / {totalPhotos}</span>
               </div>
 
@@ -272,7 +328,7 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
                   e.stopPropagation();
                   setIsCompatExpanded(prev => !prev);
                 }}
-                className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-black text-[#345348] bg-[#DCE7DC] hover:bg-[#cbe0cb] shadow-minimal-xs border border-[#345348]/20 flex items-center gap-1.5 transition active:scale-[0.94] z-20"
+                className="absolute top-6 right-3 px-3 py-1 rounded-full text-xs font-black text-[#345348] bg-[#DCE7DC] hover:bg-[#cbe0cb] shadow-minimal-xs border border-[#345348]/20 flex items-center gap-1.5 transition active:scale-[0.94] z-20"
                 title="Tap to see shared living habits"
               >
                 <Sparkles className="w-3 h-3 text-[#345348]" />
@@ -318,23 +374,16 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
                   </p>
                   <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                     {((profile as any).has_urgency_pass || (profile as any).is_priority) && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-[#DCE7DC] bg-[#14221E] shadow-minimal-xs flex items-center gap-1 border border-[#345348]/40 shrink-0">
-                        <Zap className="w-3.5 h-3.5 text-[#DCE7DC]" strokeWidth={2} />
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#DCE7DC] bg-[#14221E] shadow-minimal-xs flex items-center gap-1 border border-[#345348]/40 shrink-0">
+                        <Zap className="w-3 h-3 text-[#DCE7DC]" strokeWidth={2} />
                         <span>Priority Move-In</span>
                       </span>
                     )}
-                    {(profile as ProfileRow).is_verified && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-[#14221E] bg-[#DCE7DC]/95 backdrop-blur-md shadow-minimal-xs flex items-center gap-1 border border-white/20 shrink-0">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#345348]" strokeWidth={1.65} />
-                        <span>Verified Resident</span>
-                      </span>
-                    )}
-                    {(profile as any).verified_institution && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-[#14221E] bg-[#DCE7DC]/95 backdrop-blur-md shadow-minimal-xs flex items-center gap-1 border border-white/20 shrink-0" title={`Verified at ${(profile as any).verified_institution}`}>
-                        <GraduationCap className="w-3.5 h-3.5 text-[#345348]" strokeWidth={1.65} />
-                        <span className="truncate max-w-[120px]">Verified · {(profile as any).verified_institution}</span>
-                      </span>
-                    )}
+                    <TrustBadgeStrip
+                      identityVerified={Boolean((profile as any).identity_verified || (profile as ProfileRow).is_verified)}
+                      verifiedInstitution={(profile as any).verified_institution}
+                      compact
+                    />
                   </div>
                 </div>
 

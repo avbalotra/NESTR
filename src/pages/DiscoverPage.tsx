@@ -39,6 +39,8 @@ import { playNotificationChime, playMatchChime, playTap, playBookmark } from '..
 import { MICRO_CORRIDORS } from '../data/corridors';
 import { monetizationService } from '../services/monetizationService';
 import { UrgencyPassBanner } from '../components/monetization/UrgencyPassBanner';
+import IdentityVerificationModal from '../components/IdentityVerificationModal';
+import TrustBadgeStrip from '../components/TrustBadgeStrip';
 import type { UserPassRow } from '../types/database.types';
 
 interface MutualMatchOverlayData {
@@ -56,7 +58,8 @@ interface EnrichedDiscoverProfile {
 }
 
 export const DiscoverPage: React.FC = () => {
-  const { user, profile: myProfile, lifestyle: myLifestyle } = useAuth();
+  const { user, profile: myProfile, lifestyle: myLifestyle, refreshProfile } = useAuth();
+  const [isKycModalOpen, setIsKycModalOpen] = useState(false);
 
   // Mode: 'deck' (Bespoke Editorial Story) or 'grid' (Rapid scan)
   const [viewMode, setViewMode] = useState<'deck' | 'grid'>('deck');
@@ -161,6 +164,16 @@ export const DiscoverPage: React.FC = () => {
 
   // Apply filters on genuine loaded profiles
   const filteredProfiles = rawProfiles.filter(({ profile: p, lifestyle: l }) => {
+    // 0. Zero-Fake Marketplace Gate: Unverified seeker profiles or profiles with < 6 photos visible only to owner with Pending badge
+    const photoCount = (p.photo_urls && p.photo_urls.length > 0)
+      ? p.photo_urls.filter(Boolean).length
+      : (p.photos && p.photos.length > 0 ? p.photos.filter(Boolean).length : 0);
+    const isVerifiedResident = p.identity_verified === true || p.is_verified === true;
+    const isOwner = Boolean(user?.id && p.id === user.id);
+    if ((!isVerifiedResident || photoCount < 6) && !isOwner) {
+      return false;
+    }
+
     // 1. Micro-corridor filter
     if (selectedCorridor !== 'all') {
       const corridor = MICRO_CORRIDORS.find(c => c.id === selectedCorridor);
@@ -426,6 +439,17 @@ export const DiscoverPage: React.FC = () => {
           <p className="text-xs sm:text-sm text-[#858C87] mt-2 max-w-xl text-balance">
             Real working professionals and postgraduate students in Pune. Transparent living habits and explainable compatibility.
           </p>
+
+          {/* Pending Verification Pill (Amber-sand progress indicator) */}
+          {user && (!myProfile?.identity_verified || !myProfile?.is_verified) && (
+            <div className="mt-3">
+              <TrustBadgeStrip
+                isOwnerPending={true}
+                kycProgressText={`Complete KYC to Unlock Live Feed · ${(myProfile?.photos && myProfile.photos.filter(Boolean).length >= 6) ? '2/3' : '1/3'} Done`}
+                onOpenVerification={() => setIsKycModalOpen(true)}
+              />
+            </div>
+          )}
 
           {/* Airbnb-grade Floating Search Pill */}
           <div className="w-full max-w-4xl mt-6">
@@ -1232,6 +1256,16 @@ export const DiscoverPage: React.FC = () => {
           </div>
         )}
       </AnimatePresence>
+
+      {/* KYC Biometric Verification Modal */}
+      {user && (
+        <IdentityVerificationModal
+          isOpen={isKycModalOpen}
+          onClose={() => setIsKycModalOpen(false)}
+          userId={user.id}
+          onVerificationSubmitted={() => refreshProfile?.()}
+        />
+      )}
     </div>
   );
 };

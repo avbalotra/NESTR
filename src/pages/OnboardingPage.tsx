@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { profileService } from '../services/profileService';
-import SixPhotoUploader from '../components/profile/SixPhotoUploader';
+import PhotoGalleryUploader from '../components/PhotoGalleryUploader';
 import { playTap, playSuccess } from '../utils/soundEngine';
 import BrandLogo from '../components/BrandLogo';
 import EntryGatewayModal from '../components/EntryGatewayModal';
@@ -390,6 +390,7 @@ export const OnboardingPage: React.FC = () => {
         about: formData.about.trim(),
         image_url: primaryPhoto,
         photos: formData.photos,
+        photo_urls: formData.photos,
         interests: [...formData.threeWords, ...formData.myVibe.slice(0, 3)],
         three_words: formData.threeWords,
         role_mode: 'seeker',
@@ -1014,7 +1015,7 @@ export const OnboardingPage: React.FC = () => {
                     {formData.photos.filter(Boolean).length} / 6 uploaded
                   </span>
                 </div>
-                <SixPhotoUploader
+                <PhotoGalleryUploader
                   photos={formData.photos}
                   onChange={handlePhotosChange}
                   userId={user?.id || 'demo-user'}

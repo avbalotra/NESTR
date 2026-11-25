@@ -693,9 +693,16 @@ export const propertyService = {
   },
 
   /**
-   * Fetch properties with pending space walkthroughs for the Admin Review Queue
+   * Fetch properties with pending space walkthroughs or home inspections for the Admin Review Queue
    */
   async getPendingWalkthroughs(): Promise<PropertyWithHost[]> {
+    return this.getPendingHomeInspections();
+  },
+
+  /**
+   * Fetch properties with pending home inspection or space walkthrough for Admin Review Queue
+   */
+  async getPendingHomeInspections(): Promise<PropertyWithHost[]> {
     if (!isSupabaseConfigured) return [];
     try {
       const { data, error } = await supabase
@@ -707,23 +714,68 @@ export const propertyService = {
             name,
             image_url,
             photos,
+            photo_urls,
             is_verified,
+            identity_verified,
             locality,
             profession,
             verified_institution
           )
         `)
-        .eq('space_verification_status', 'pending')
+        .or('space_verification_status.eq.pending,listing_verification_status.eq.pending_inspection,listing_verification_status.eq.pending_kyc')
         .order('created_at', { ascending: false });
 
       if (error || !data) {
-        console.error('Error fetching pending walkthroughs:', error?.message);
+        console.error('Error fetching pending home inspections:', error?.message);
         return [];
       }
       return data as unknown as PropertyWithHost[];
     } catch (err) {
-      console.error('Unexpected error in getPendingWalkthroughs:', err);
+      console.error('Unexpected error in getPendingHomeInspections:', err);
       return [];
+    }
+  },
+
+  /**
+   * Admin approves or rejects home inspection / video call
+   */
+  async reviewHomeInspection(
+    propertyId: string,
+    decision: 'verified_live' | 'rejected',
+    options?: {
+      inspectionMeetingLink?: string;
+      notes?: string;
+    }
+  ): Promise<boolean> {
+    if (!isSupabaseConfigured || !propertyId) return false;
+    try {
+      const isApproved = decision === 'verified_live';
+      const updatePayload: PropertyUpdate = {
+        space_verified: isApproved,
+        is_verified: isApproved,
+        listing_verification_status: decision,
+        space_verification_status: isApproved ? 'verified' : 'rejected',
+        updated_at: new Date().toISOString(),
+      };
+      if (options?.inspectionMeetingLink) {
+        updatePayload.inspection_meeting_link = options.inspectionMeetingLink;
+      }
+
+      const { error } = await supabase
+        .from('property_listings')
+        .update(updatePayload)
+        .eq('id', propertyId);
+
+      if (error) {
+        console.error('Failed to update home inspection status:', error.message);
+        return false;
+      }
+      invalidateCache('properties:');
+      invalidateCache(`property:${propertyId}`);
+      return true;
+    } catch (err) {
+      console.error('Unexpected error in reviewHomeInspection:', err);
+      return false;
     }
   },
 
@@ -734,29 +786,10 @@ export const propertyService = {
     propertyId: string,
     decision: 'verified' | 'rejected'
   ): Promise<boolean> {
-    if (!isSupabaseConfigured || !propertyId) return false;
-    try {
-      const isVerified = decision === 'verified';
-      const { error } = await supabase
-        .from('property_listings')
-        .update({
-          space_verified: isVerified,
-          space_verification_status: decision,
-          updated_at: new Date().toISOString(),
-        })
-        .eq('id', propertyId);
-
-      if (error) {
-        console.error('Failed to update walkthrough status:', error.message);
-        return false;
-      }
-      invalidateCache('properties:');
-      invalidateCache(`property:${propertyId}`);
-      return true;
-    } catch (err) {
-      console.error('Unexpected error in reviewWalkthrough:', err);
-      return false;
-    }
+    return this.reviewHomeInspection(
+      propertyId,
+      decision === 'verified' ? 'verified_live' : 'rejected'
+    );
   },
 };
 
