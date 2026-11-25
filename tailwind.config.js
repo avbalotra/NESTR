@@ -1,0 +1,122 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // NESTR Design System: "Warm Editorial Living"
+        nestr: {
+          ivory: "#F8F7F3",
+          white: "#FFFFFF",
+          stone: "#F4F5F1",
+          forest: "#345348",
+          "deep-forest": "#243B35",
+          sage: "#DCE7DC",
+          charcoal: "#252B28",
+          slate: "#858C87",
+          border: "#E9EBE6",
+          champagne: "#D9CBB8",
+        },
+        ivory: "#F8F7F3",
+        stone: "#F4F5F1",
+        forest: "#345348",
+        "deep-forest": "#243B35",
+        sage: "#DCE7DC",
+        charcoal: "#252B28",
+        slate: "#858C87",
+        champagne: "#D9CBB8",
+
+        // Minimal Living Tokens
+        "pure-white": "#FFFFFF",
+        "warm-ivory": "#F8F7F3",
+        "soft-bg": "#F4F5F1",
+        "soft-sage": "#DCE7DC",
+        "primary-text": "#252B28",
+        "secondary-text": "#858C87",
+        "subtle-border": "#E9EBE6",
+        "pill-track": "#EFECE6",
+
+        // Backward compatibility bindings
+        midnight: "#252B28",
+        "forest-green": "#345348",
+        "muted-sage": "#858C87",
+        pearl: "#FFFFFF",
+        clay: "#BD8062",
+        terracotta: "#BD8062",
+        "forest-dark": "#243B35",
+        "surface-warm": "#FFFFFF",
+        "border-warm": "#E9EBE6",
+
+        // Bespoke Architectural Tokens
+        "canvas": "#F8F7F3",
+        "surface-stone": "#EFECE6",
+        "primary-ink": "#1C221F",
+        "secondary-ink": "#5A6560",
+        "brand-forest": "#345348",
+        "brand-deep": "#243B35",
+        "sage-accent": "#DCE7DC",
+        "sage-ink": "#1F3A30",
+        "hairline": "rgba(37, 43, 40, 0.08)",
+      },
+      fontFamily: {
+        sans: ["'Plus Jakarta Sans'", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["'Instrument Serif'", "ui-serif", "Georgia", "serif"],
+        display: ["'Instrument Serif'", "ui-serif", "Georgia", "serif"],
+      },
+      borderRadius: {
+        "xl": "12px",
+        "2xl": "16px",
+        "3xl": "20px",
+        "4xl": "28px",
+      },
+      boxShadow: {
+        "minimal-xs": "0 1px 2px rgba(0, 0, 0, 0.04)",
+        "minimal-sm": "0 1px 3px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.02)",
+        "minimal-md": "0 2px 12px rgba(27, 45, 40, 0.04)",
+        "minimal-lg": "0 4px 20px rgba(27, 45, 40, 0.06)",
+        "minimal-hover": "0 4px 16px rgba(27, 45, 40, 0.06)",
+        "ambient-card": "0 2px 12px rgba(27, 45, 40, 0.04)",
+        "ambient-hover": "0 4px 18px rgba(27, 45, 40, 0.07)",
+        "glass-sm": "0 1px 3px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.02)",
+        "glass-md": "0 4px 16px rgba(0, 0, 0, 0.05)",
+        "glass-lg": "0 8px 30px rgba(36, 59, 53, 0.06)",
+        "glass-warm": "0 2px 10px rgba(0, 0, 0, 0.03)",
+        "glow-sage": "0 2px 12px rgba(220, 231, 220, 0.5)",
+        "glow-forest": "0 4px 16px rgba(52, 83, 72, 0.15)",
+        "glow-clay": "0 4px 16px rgba(189, 128, 98, 0.15)",
+        "liquid-glass": "inset 0 1px 0 0 rgba(255, 255, 255, 0.85), 0 12px 36px -8px rgba(27, 45, 40, 0.08)",
+        "apple-card": "0 2px 8px rgba(27, 45, 40, 0.03), 0 16px 40px -12px rgba(27, 45, 40, 0.07)",
+        "apple-hover": "0 4px 16px rgba(27, 45, 40, 0.05), 0 24px 48px -12px rgba(27, 45, 40, 0.10)",
+        "search-pill": "0 24px 48px rgba(12, 22, 19, 0.28)",
+      },
+      letterSpacing: {
+        "apple-display": "-0.032em",
+        "apple-subhead": "-0.02em",
+        "apple-body": "-0.011em",
+      },
+      backdropBlur: {
+        "xs": "2px",
+        "2xl": "24px",
+        "3xl": "40px",
+      },
+      transitionTimingFunction: {
+        apple: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+      container: {
+        center: true,
+        padding: "1.5rem",
+        screens: {
+          sm: "640px",
+          md: "768px",
+          lg: "1024px",
+          xl: "1280px",
+          "2xl": "1440px",
+        },
+      },
+    },
+  },
+  plugins: [],
+};
