@@ -76,7 +76,7 @@ export const MobileBottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Mobile Navigation Dock"
-      className="fixed inset-x-3 max-w-lg mx-auto z-50 md:hidden bg-[#F8F7F3]/92 backdrop-blur-2xl backdrop-saturate-[185%] border border-[#252B28]/[0.10] rounded-full shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_12px_36px_-8px_rgba(20,34,30,0.16)] px-1.5 py-1 transition-all"
+      className="fixed bottom-3 inset-x-3 max-w-lg mx-auto z-50 md:hidden rounded-full bg-[#14221E]/95 backdrop-blur-xl border border-white/15 shadow-2xl px-1.5 py-1 transition-all"
       style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom, 0.75rem))' }}
     >
       <div className="grid grid-cols-5 items-center justify-around h-12">
@@ -95,33 +95,33 @@ export const MobileBottomNav: React.FC = () => {
               onTouchStart={() => preloadRoute(item.to)}
               className={`flex flex-col items-center justify-center h-full min-h-[44px] min-w-[44px] px-1 rounded-full transition-all duration-150 select-none active:scale-[0.95] ${
                 isActive
-                  ? 'text-[#345348] font-bold'
-                  : 'text-[#5A6560] hover:text-[#1C221F] font-medium'
+                  ? 'text-[#F8F7F3] font-bold'
+                  : 'text-[#F8F7F3]/75 hover:text-[#F8F7F3] font-medium'
               }`}
             >
               <div
                 className={`relative flex items-center justify-center w-7 h-7 rounded-full transition-all ${
                   isActive
-                    ? 'bg-[#345348]/[0.12] text-[#345348] ring-1 ring-[#345348]/20'
-                    : 'bg-transparent text-[#5A6560]'
+                    ? 'bg-[#345348] text-[#F8F7F3] shadow-[0_2px_8px_rgba(52,83,72,0.4)] border border-white/15'
+                    : 'bg-transparent text-[#F8F7F3]/75'
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 transition-transform ${
-                    isActive ? 'scale-110 text-[#345348]' : 'text-[#5A6560]'
+                    isActive ? 'scale-110 text-[#F8F7F3]' : 'text-[#F8F7F3]/75'
                   }`}
-                  strokeWidth={isActive ? 2 : 1.65}
+                  strokeWidth={isActive ? 2 : 1.75}
                 />
 
                 {item.badge && item.badge > 0 ? (
-                  <span className="absolute -top-1 -right-1 min-w-[15px] h-3.5 px-1 rounded-full bg-[#345348] text-white text-[9px] font-bold flex items-center justify-center tabular-nums shadow-sm">
+                  <span className="absolute -top-1 -right-1 min-w-[15px] h-3.5 px-1 rounded-full bg-[#345348] text-[#F8F7F3] border border-white/20 text-[9px] font-bold flex items-center justify-center tabular-nums shadow-sm">
                     {item.badge}
                   </span>
                 ) : null}
               </div>
               <span
                 className={`text-[11px] leading-tight tracking-tight mt-0.5 ${
-                  isActive ? 'font-bold text-[#345348]' : 'text-[#5A6560]'
+                  isActive ? 'font-bold text-[#F8F7F3]' : 'text-[#F8F7F3]/75'
                 }`}
               >
                 {item.label}

@@ -17,30 +17,30 @@ import { playTap } from '../utils/soundEngine';
 import EntryGatewayModal from './EntryGatewayModal';
 
 const PUNE_LOCALITIES = [
-  'All Pune Areas',
-  'Baner',
-  'Koregaon Park',
-  'Viman Nagar',
-  'Kharadi',
-  'Wakad',
-  'Kothrud',
-  'Hinjawadi',
-  'Aundh',
+  'All Pune Micro-Corridors',
+  'Baner · Balewadi',
+  'Viman Nagar · Lohegaon',
+  'Kharadi · EON IT Park',
+  'Hinjawadi · Wakad',
+  'Koregaon Park · Kalyani Nagar',
+  'Aundh · Model Colony',
+  'Kothrud · Deccan',
 ];
 
 export const HeroSection: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [selectedLocality, setSelectedLocality] = useState('All Pune Areas');
+  const [selectedLocality, setSelectedLocality] = useState('All Pune Micro-Corridors');
   const [searchTarget, setSearchTarget] = useState<'flatmates' | 'homes'>('flatmates');
   const [gatewayOpen, setGatewayOpen] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
+    playTap();
     const queryParam =
-      selectedLocality !== 'All Pune Areas'
-        ? `?locality=${encodeURIComponent(selectedLocality)}`
+      selectedLocality !== 'All Pune Micro-Corridors'
+        ? `?corridor=${encodeURIComponent(selectedLocality)}`
         : '';
     if (searchTarget === 'homes') {
       navigate(`/explore${queryParam}`);
@@ -77,7 +77,7 @@ export const HeroSection: React.FC = () => {
           <FloatingHeroNavbar />
 
           {/* Asymmetric Bottom-Anchored Keynote Typography & Search Pill */}
-          <div className="relative z-10 w-full max-w-4xl pt-24 sm:pt-28 md:pt-36 pb-3 sm:pb-6">
+          <div className="relative z-10 w-full max-w-4xl pt-24 sm:pt-28 md:pt-36 pb-28 sm:pb-16 md:pb-20">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 mb-3.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-medium text-[#DCE7DC] shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#DCE7DC]" />
@@ -96,10 +96,10 @@ export const HeroSection: React.FC = () => {
             {/* Specular Floating Search Capsule */}
             <form
               onSubmit={handleSearch}
-              className="mt-6 sm:mt-8 w-full max-w-xl bg-[#F8F7F3]/96 backdrop-blur-2xl rounded-[26px] sm:rounded-full p-2.5 sm:p-1.5 shadow-[0_24px_48px_-12px_rgba(13,24,21,0.38)] ring-1 ring-black/5 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-0 text-[#1C221F]"
+              className="mt-6 sm:mt-8 w-full max-w-xl bg-[#14221E]/85 sm:bg-[#14221E]/80 backdrop-blur-2xl rounded-2xl sm:rounded-full p-2.5 sm:p-2 border border-white/15 shadow-[0_24px_48px_-12px_rgba(13,24,21,0.5)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-2 text-[#F8F7F3]"
             >
               {/* Tactile Segmented Toggle (Flatmates | Homes) */}
-              <div className="w-full sm:w-auto flex items-center bg-[#E8E6E0] p-1 rounded-full shrink-0 relative">
+              <div className="w-full sm:w-auto flex items-center bg-black/35 p-1 rounded-full shrink-0 relative border border-white/10">
                 <button
                   type="button"
                   onClick={() => {
@@ -109,17 +109,17 @@ export const HeroSection: React.FC = () => {
                   className={`relative z-10 flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 active:scale-[0.97] min-h-[40px] sm:min-h-[34px] ${
                     searchTarget === 'flatmates'
                       ? 'text-[#F8F7F3]'
-                      : 'text-[#5A6560] hover:text-[#1C221F]'
+                      : 'text-[#F8F7F3]/70 hover:text-white'
                   }`}
                 >
                   {searchTarget === 'flatmates' && (
                     <motion.div
                       layoutId="hero-segmented-active-pill"
-                      className="absolute inset-0 rounded-full bg-[#345348] shadow-[0_2px_8px_rgba(52,83,72,0.28)] -z-10"
+                      className="absolute inset-0 rounded-full bg-[#345348] shadow-[0_2px_8px_rgba(52,83,72,0.4)] border border-white/10 -z-10"
                       transition={{ type: 'spring', stiffness: 450, damping: 35 }}
                     />
                   )}
-                  <Users className={`w-3.5 h-3.5 ${searchTarget === 'flatmates' ? 'text-[#DCE7DC]' : 'text-[#345348]'}`} strokeWidth={1.65} />
+                  <Users className={`w-3.5 h-3.5 ${searchTarget === 'flatmates' ? 'text-[#DCE7DC]' : 'text-[#DCE7DC]/70'}`} strokeWidth={1.65} />
                   <span>Flatmates</span>
                 </button>
                 <button
@@ -131,86 +131,77 @@ export const HeroSection: React.FC = () => {
                   className={`relative z-10 flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 active:scale-[0.97] min-h-[40px] sm:min-h-[34px] ${
                     searchTarget === 'homes'
                       ? 'text-[#F8F7F3]'
-                      : 'text-[#5A6560] hover:text-[#1C221F]'
+                      : 'text-[#F8F7F3]/70 hover:text-white'
                   }`}
                 >
                   {searchTarget === 'homes' && (
                     <motion.div
                       layoutId="hero-segmented-active-pill"
-                      className="absolute inset-0 rounded-full bg-[#345348] shadow-[0_2px_8px_rgba(52,83,72,0.28)] -z-10"
+                      className="absolute inset-0 rounded-full bg-[#345348] shadow-[0_2px_8px_rgba(52,83,72,0.4)] border border-white/10 -z-10"
                       transition={{ type: 'spring', stiffness: 450, damping: 35 }}
                     />
                   )}
-                  <Home className={`w-3.5 h-3.5 ${searchTarget === 'homes' ? 'text-[#DCE7DC]' : 'text-[#345348]'}`} strokeWidth={1.65} />
+                  <Home className={`w-3.5 h-3.5 ${searchTarget === 'homes' ? 'text-[#DCE7DC]' : 'text-[#DCE7DC]/70'}`} strokeWidth={1.65} />
                   <span>Homes</span>
                 </button>
               </div>
 
-              {/* Clean Pune Locality Selector */}
-              <div className="relative w-full sm:flex-1 text-left px-3 py-1">
-                <label className="block text-[10px] uppercase font-bold text-[#5A6560] tracking-wider">
+              {/* Clean High-Contrast Pune Locality Selector */}
+              <div className="relative w-full sm:flex-1 text-left px-3.5 py-3 sm:py-1.5 rounded-xl border border-white/15 bg-white/10 sm:border-0 sm:bg-transparent">
+                <label className="block text-[10px] uppercase font-bold text-[#DCE7DC] tracking-wider mb-0.5">
                   Where in Pune?
                 </label>
                 <div className="relative">
                   <select
                     value={selectedLocality}
                     onChange={e => setSelectedLocality(e.target.value)}
-                    className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#1C221F] focus:outline-none appearance-none pr-6 cursor-pointer py-0.5"
+                    className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#F8F7F3] focus:outline-none appearance-none pr-7 cursor-pointer py-0.5"
                   >
                     {PUNE_LOCALITIES.map(loc => (
-                      <option key={loc} value={loc} className="text-[#1C221F]">
+                      <option key={loc} value={loc} className="bg-[#14221E] text-[#F8F7F3]">
                         {loc}
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#5A6560] absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.65} />
+                  <ChevronDown className="w-4 h-4 text-[#F8F7F3] absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.75} />
                 </div>
               </div>
 
-              {/* Forest Green Action Button */}
+              {/* Primary Emerald Action Button */}
               <button
                 type="submit"
-                className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#345348] hover:bg-[#243B35] text-[#F8F7F3] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] shadow-sm hover:shadow-md min-h-[44px] shrink-0"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl sm:rounded-full bg-[#345348] hover:bg-[#253D35] text-[#F8F7F3] text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-[0.97] shadow-sm hover:shadow-md min-h-[44px] shrink-0 border border-white/10"
               >
-                <span>Explore</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#DCE7DC]" strokeWidth={1.65} />
+                <span>{searchTarget === 'flatmates' ? 'Explore Flatmates' : 'Explore Homes'}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#DCE7DC]" strokeWidth={1.75} />
               </button>
             </form>
 
-            {/* Dual-Path Entry Gateway & Express Listing CTAs */}
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            {/* Clean Side-by-Side 2-Column Action Row */}
+            <div className="mt-3.5 w-full max-w-xl grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => {
                   playTap();
-                  setGatewayOpen(true);
+                  navigate('/onboarding');
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#14221E] hover:bg-[#DCE7DC] border border-white/40 text-xs font-bold shadow-minimal-md transition active:scale-[0.97]"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white text-[#14221E] hover:bg-[#DCE7DC] border border-white/40 text-xs font-bold shadow-minimal-md transition active:scale-[0.97] min-h-[44px]"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#345348]" />
-                <span>Get Started · Dual-Path Entry →</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#345348] shrink-0" />
+                <span className="truncate">Find a Match</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => {
                   playTap();
-                  setGatewayOpen(true);
+                  navigate('/explore?action=list-room');
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/25 text-[#F8F7F3] text-xs font-semibold shadow-minimal-xs transition active:scale-[0.97]"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/25 text-[#F8F7F3] text-xs font-bold shadow-minimal-xs transition active:scale-[0.97] min-h-[44px]"
               >
-                <Building2 className="w-3.5 h-3.5 text-[#DCE7DC]" />
-                <span>Have a Spare Room? List in 60s →</span>
+                <Building2 className="w-3.5 h-3.5 text-[#DCE7DC] shrink-0" />
+                <span className="truncate">List a Room</span>
               </button>
-
-              <Link
-                to="/explore?corridor=Kharadi%20%C2%B7%20EON%20IT%20Park"
-                onClick={() => playTap()}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-[#DCE7DC] text-[11px] font-medium transition"
-              >
-                <MapPin className="w-3 h-3 text-[#DCE7DC]" />
-                <span>EON IT Park &amp; Kharadi</span>
-              </Link>
             </div>
           </div>
         </div>

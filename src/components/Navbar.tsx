@@ -53,29 +53,29 @@ export const FloatingHeroNavbar: React.FC<FloatingHeroNavbarProps> = ({ classNam
 
   return (
     <header
-      className={`relative z-20 w-full max-w-4xl mx-auto rounded-full bg-[#F8F7F3]/82 backdrop-blur-2xl backdrop-saturate-[185%] border border-[#1C221F]/[0.08] px-3 sm:px-4 md:px-3 lg:px-5 py-2 sm:py-2.5 flex items-center justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9),0_10px_30px_-10px_rgba(20,34,30,0.09)] transition-all ${className}`}
+      className={`relative z-20 w-full max-w-4xl mx-auto rounded-full bg-[#14221E]/75 backdrop-blur-md border border-white/15 px-3 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between shadow-2xl transition-all ${className}`}
     >
       {/* Brand: Editorial NESTR wordmark + Pune badge */}
       <Link
         to="/"
         onClick={() => playTap()}
-        className="flex items-center gap-2 shrink-0 focus:outline-none min-h-[44px] min-w-[44px] group active:scale-[0.97] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="flex items-center gap-2 shrink-0 focus:outline-none min-h-[44px] min-w-[44px] group active:scale-[0.97] transition-transform duration-200"
       >
-        <div className="w-8 h-8 rounded-xl bg-white border border-[#1C221F]/[0.08] flex items-center justify-center shadow-minimal-xs group-hover:border-[#345348]/40 transition-colors">
-          <BrandLogo size={16} theme="light" />
+        <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shadow-minimal-xs group-hover:border-[#DCE7DC]/40 transition-colors">
+          <BrandLogo size={16} theme="dark" />
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-xl font-serif text-[#1C221F] font-black tracking-tight leading-none lowercase">
+          <span className="text-xl font-serif text-[#F8F7F3] font-semibold tracking-tight leading-none lowercase">
             nestr
           </span>
-          <span className="text-[9px] font-sans font-bold tracking-wider uppercase text-[#345348] bg-[#DCE7DC] px-2 py-0.5 rounded-full border border-[#345348]/15">
+          <span className="text-[9px] font-sans font-bold tracking-wider uppercase text-[#DCE7DC] bg-[#345348] px-2 py-0.5 rounded-full border border-white/10">
             Pune
           </span>
         </div>
       </Link>
 
       {/* Center Specular Gliding Pill Segment with Spring Physics (Hidden on Mobile < 768px to prevent crowding) */}
-      <nav className="hidden md:flex items-center gap-1 bg-[#1C221F]/[0.04] p-1 rounded-full border border-[#1C221F]/[0.06] relative">
+      <nav className="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10 relative">
         {navItems.map(item => (
           <Link
             key={item.to}
@@ -86,13 +86,13 @@ export const FloatingHeroNavbar: React.FC<FloatingHeroNavbarProps> = ({ classNam
             className={`relative z-10 px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 active:scale-[0.97] ${
               item.active
                 ? 'text-[#F8F7F3]'
-                : 'text-[#5A6560] hover:text-[#1C221F] hover:bg-[#1C221F]/[0.03]'
+                : 'text-[#F8F7F3]/75 hover:text-[#F8F7F3] hover:bg-white/10'
             }`}
           >
             {item.active && (
               <motion.div
                 layoutId="floating-hero-active-pill"
-                className="absolute inset-0 rounded-full bg-[#345348] shadow-[0_2px_8px_rgba(52,83,72,0.28)] -z-10"
+                className="absolute inset-0 rounded-full bg-[#345348] shadow-[0_2px_8px_rgba(52,83,72,0.4)] border border-white/10 -z-10"
                 transition={{ type: 'spring', stiffness: 450, damping: 35 }}
               />
             )}
@@ -106,14 +106,14 @@ export const FloatingHeroNavbar: React.FC<FloatingHeroNavbarProps> = ({ classNam
         <button
           type="button"
           onClick={handleToggleSound}
-          className="w-10 h-10 min-w-[44px] min-h-[44px] sm:w-9 sm:h-9 sm:min-w-0 sm:min-h-0 rounded-full bg-white/70 hover:bg-white text-[#5A6560] hover:text-[#1C221F] border border-[#1C221F]/[0.08] flex items-center justify-center transition-all duration-150 active:scale-[0.92] shadow-minimal-xs"
+          className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#F8F7F3] border border-white/15 flex items-center justify-center transition-all duration-150 active:scale-[0.92] shadow-minimal-xs shrink-0"
           title={soundActive ? 'Mute acoustics' : 'Enable acoustics'}
           aria-label={soundActive ? 'Mute interface sounds' : 'Enable interface sounds'}
         >
           {soundActive ? (
-            <Volume2 className="w-4 h-4 text-[#345348]" strokeWidth={1.65} />
+            <Volume2 className="w-4 h-4 text-[#DCE7DC]" strokeWidth={1.65} />
           ) : (
-            <VolumeX className="w-4 h-4 text-[#858C87]" strokeWidth={1.65} />
+            <VolumeX className="w-4 h-4 text-[#F8F7F3]/50" strokeWidth={1.65} />
           )}
         </button>
 
@@ -123,7 +123,7 @@ export const FloatingHeroNavbar: React.FC<FloatingHeroNavbarProps> = ({ classNam
             onClick={() => playTap()}
             onMouseEnter={() => preloadRoute('/my-profile')}
             onTouchStart={() => preloadRoute('/my-profile')}
-            className="px-3.5 sm:px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-full bg-[#345348] hover:bg-[#243B35] text-[#F8F7F3] text-xs font-semibold transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] flex items-center gap-1.5 shadow-[0_2px_8px_rgba(52,83,72,0.24)] shrink-0"
+            className="px-3.5 py-2 text-xs font-semibold rounded-full bg-[#345348] hover:bg-[#253D35] text-[#F8F7F3] border border-white/10 flex items-center gap-1.5 shrink-0 shadow-sm active:scale-[0.97]"
           >
             <span>My Profile</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#DCE7DC]" strokeWidth={1.65} />
@@ -134,7 +134,7 @@ export const FloatingHeroNavbar: React.FC<FloatingHeroNavbarProps> = ({ classNam
             onClick={() => playTap()}
             onMouseEnter={() => preloadRoute('/login')}
             onTouchStart={() => preloadRoute('/login')}
-            className="px-3.5 sm:px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-full bg-[#345348] hover:bg-[#243B35] text-[#F8F7F3] text-xs font-semibold transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] flex items-center gap-1.5 shadow-[0_2px_8px_rgba(52,83,72,0.24)] shrink-0"
+            className="px-3.5 py-2 text-xs font-semibold rounded-full bg-[#345348] hover:bg-[#253D35] text-[#F8F7F3] border border-white/10 flex items-center gap-1.5 shrink-0 shadow-sm active:scale-[0.97]"
           >
             <span>Sign in</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#DCE7DC]" strokeWidth={1.65} />
