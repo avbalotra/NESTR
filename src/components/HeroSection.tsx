@@ -62,7 +62,7 @@ export const HeroSection: React.FC = () => {
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
             alt="Bespoke Living Space in Pune"
             loading="eager"
-            fetchPriority="high"
+            {...{ fetchpriority: 'high' }}
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
           />

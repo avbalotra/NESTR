@@ -51,7 +51,7 @@ const App: React.FC = () => (
   <ErrorBoundary>
     <AuthProvider>
     <UnreadProvider>
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToTop />
         <RouteProgressBar />
         <NotificationPillToast />

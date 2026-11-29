@@ -256,7 +256,7 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
                 alt={profile.name}
                 loading={index < 4 ? 'eager' : 'lazy'}
                 decoding="async"
-                fetchPriority={index === 0 ? 'high' : 'auto'}
+                {...{ fetchpriority: index === 0 ? 'high' : 'auto' }}
                 className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
               />
 

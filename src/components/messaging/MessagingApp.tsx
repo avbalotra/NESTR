@@ -761,7 +761,7 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
                   }
                   alt={activeSummary.partnerProfile.name}
                   loading="eager"
-                  fetchPriority="high"
+                  {...{ fetchpriority: 'high' }}
                   decoding="async"
                   className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-cover border border-[#E9EBE6]"
                 />

@@ -352,7 +352,7 @@ export const SixPhotoUploader: React.FC<SixPhotoUploaderProps> = ({
                         alt={`Profile slot ${config.slot}`}
                         loading={index === 0 ? 'eager' : 'lazy'}
                         decoding="async"
-                        fetchPriority={index === 0 ? 'high' : 'auto'}
+                        {...{ fetchpriority: index === 0 ? 'high' : 'auto' }}
                         className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 pointer-events-none" />
