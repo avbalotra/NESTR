@@ -20,13 +20,11 @@ export const MobileBottomNav: React.FC = () => {
   // Hide on auth, onboarding, and active individual chat routes
   const hidePaths = ['/login', '/signup', '/forgot-password', '/onboarding'];
   const isMessageDetail = location.pathname.startsWith('/messages/') && location.pathname !== '/messages';
+  const isHidden = hidePaths.includes(location.pathname) || isMessageDetail;
 
-  if (hidePaths.includes(location.pathname) || isMessageDetail) {
-    return null;
-  }
-
-  // Fetch real unread message count
+  // Fetch real unread message count (skipped while the dock is hidden)
   useEffect(() => {
+    if (isHidden) return;
     if (!user) {
       setUnreadTotal(0);
       return;
@@ -41,7 +39,12 @@ export const MobileBottomNav: React.FC = () => {
     return () => {
       isMounted = false;
     };
-  }, [user, location.pathname]);
+  }, [user, location.pathname, isHidden]);
+
+  // Early return must come after all hooks (Rules of Hooks)
+  if (isHidden) {
+    return null;
+  }
 
   const navItems = [
     {
