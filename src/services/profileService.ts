@@ -261,6 +261,10 @@ export const profileService = {
     delete safeUpdates.id;
     delete safeUpdates.is_verified;
     delete safeUpdates.verification_submitted;
+    // Locked by DB trigger guard_profile_verification_columns (admin/service_role only)
+    for (const k of ['is_admin', 'identity_verified', 'identity_verification_status', 'verification_status', 'verified_institution', 'institution_verified_at']) {
+      delete (safeUpdates as Record<string, unknown>)[k];
+    }
     delete safeUpdates.created_at;
     safeUpdates.updated_at = new Date().toISOString();
 

@@ -301,6 +301,10 @@ export const propertyService = {
       delete safeUpdates.id;
       delete safeUpdates.owner_id;
       delete safeUpdates.is_verified; // Read-only / admin approved
+      // Locked by DB trigger guard_property_verification_columns (admin only)
+      for (const k of ['space_verified', 'space_verification_status', 'listing_verification_status', 'inspection_meeting_link']) {
+        delete (safeUpdates as Record<string, unknown>)[k];
+      }
       safeUpdates.updated_at = new Date().toISOString();
 
       const { error } = await supabase
