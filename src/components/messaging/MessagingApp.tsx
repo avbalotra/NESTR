@@ -889,7 +889,7 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
 
             {/* Active Co-Applicant Squad Banner */}
             {partnerSquad && partnerSquad.status === 'active' && (
-              <div className="bg-[#DCE7DC]/80 backdrop-blur-md border-b border-[#345348]/20 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs z-10">
+              <div className="bg-[#DCE7DC]/95 border-b border-[#345348]/20 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs z-10">
                 <div className="flex items-center gap-2.5">
                   <div className="flex -space-x-2 overflow-hidden">
                     <img

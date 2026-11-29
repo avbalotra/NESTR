@@ -1055,7 +1055,7 @@ export const ExplorePage: React.FC = () => {
                       </button>
 
                       {/* Dots */}
-                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full">
+                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/55 px-3 py-1.5 rounded-full">
                         {inspectingProperty.images.map((_, dotIdx) => (
                           <button
                             key={dotIdx}

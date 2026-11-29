@@ -316,7 +316,7 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
               )}
 
               {/* Photo Counter Badge (Top Left) */}
-              <div className="absolute top-6 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-black/45 backdrop-blur-md shadow-minimal-xs border border-white/20">
+              <div className="absolute top-6 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-black/60 shadow-minimal-xs border border-white/20">
                 <span>{currentPhotoIdx + 1} / {totalPhotos}</span>
               </div>
 
