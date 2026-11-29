@@ -116,12 +116,11 @@ export const AppleBentoGrid: React.FC = () => {
 
     if (user && myProfile) {
       // Fetch discover candidates from live DB
-      profileService.getDiscoverProfiles('Pune', 0, 5).then(async profiles => {
+      profileService.getDiscoverFeed('Pune', 0, 5).then(feed => {
         if (!isMounted) return;
-        const candidates = profiles.filter(p => p.id !== user.id);
+        const candidates = feed.filter(({ profile: p }) => p.id !== user.id);
         if (candidates.length > 0) {
-          const candidate = candidates[0];
-          const lifestyle = await profileService.getLifestyle(candidate.id);
+          const { profile: candidate, lifestyle } = candidates[0];
           if (isMounted) {
             setTopMatchProfile(candidate);
             setTopMatchLifestyle(lifestyle);

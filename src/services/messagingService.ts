@@ -1,3 +1,4 @@
+import { requestUnreadRefresh } from '../utils/unreadEvents';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import type { Database } from '../types/database.types';
 import type { RealtimeChannel } from '@supabase/supabase-js';
@@ -260,6 +261,8 @@ export const messagingService = {
       .eq('profile_id', profileId);
 
     invalidateCache('conversations:');
+    // Badge also updates via realtime on conversation_members; this covers realtime being off.
+    requestUnreadRefresh();
   },
 
   /**

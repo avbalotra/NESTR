@@ -103,33 +103,16 @@ export const DiscoverPage: React.FC = () => {
   const loadProfiles = useCallback(async () => {
     setLoading(true);
     try {
-      const [fetchedProfiles, reviewedIds] = await Promise.all([
-        profileService.getDiscoverProfiles('Pune', 0, 50),
-        user ? matchingService.getPassedOrLikedUserIds(user.id) : Promise.resolve([]),
-      ]);
+      // One RPC: profile + lifestyle, already excluding self / reviewed / blocked.
+      const feed = await profileService.getDiscoverFeed('Pune', 0, 50);
 
-      const reviewedSet = new Set(reviewedIds);
-
-      // Exclude self and already reviewed residents
-      const eligibleProfiles = fetchedProfiles.filter(p => {
-        if (user && p.id === user.id) return false;
-        if (reviewedSet.has(p.id)) return false;
-        return true;
-      });
-
-      // Enrich with lifestyle preferences and deterministic compatibility concurrently
-      const enriched: EnrichedDiscoverProfile[] = await Promise.all(
-        eligibleProfiles.map(async p => {
-          const lifestyle = await profileService.getLifestyle(p.id);
-          const compatibility = matchingService.calculateFromRows(
-            myProfile,
-            myLifestyle,
-            p,
-            lifestyle
-          );
-          return { profile: p, lifestyle, compatibility };
-        })
-      );
+      const enriched: EnrichedDiscoverProfile[] = feed
+        .filter(({ profile: p }) => !(user && p.id === user.id))
+        .map(({ profile: p, lifestyle }) => ({
+          profile: p,
+          lifestyle,
+          compatibility: matchingService.calculateFromRows(myProfile, myLifestyle, p, lifestyle),
+        }));
 
       setRawProfiles(enriched);
       setDeckIndex(0);

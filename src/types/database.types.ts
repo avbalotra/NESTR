@@ -1044,6 +1044,18 @@ export interface Database {
       };
     };
     Functions: {
+      get_unread_total: {
+        Args: Record<string, never>;
+        Returns: number;
+      };
+      get_discover_feed: {
+        Args: {
+          p_limit?: number;
+          p_offset?: number;
+          p_city?: string | null;
+        };
+        Returns: { profile: Json; lifestyle: Json | null; total_count: number }[];
+      };
       calculate_compatibility: {
         Args: {
           p_user_a: string;
