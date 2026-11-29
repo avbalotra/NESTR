@@ -18,7 +18,7 @@
  */
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import type { Database } from '../types/database.types';
+import { PUBLIC_PROFILE_COLUMNS, type Database } from '../types/database.types';
 import type { ProfileRow, LifestyleRow } from './profileService';
 import { isSampleId } from '../data/sampleData';
 import { getCachedOrFetch, invalidateCache } from '../utils/queryCache';
@@ -449,32 +449,10 @@ export const matchingService = {
 
             const [partnerProfileRes, partnerLifestyleRes] = await Promise.all([
               supabase
-                .from('profiles')
-                .select(`
-                  id,
-                  name,
-                  age,
-                  date_of_birth,
-                  city,
-                  locality,
-                  budget,
-                  profession,
-                  company,
-                  about,
-                  interests,
-                  photos,
-                  image_url,
-                  is_verified,
-                  phone,
-                  onboarding_completed,
-                  move_in_date,
-                  verification_status,
-                  is_admin,
-                  created_at,
-                  updated_at
-                `)
+                .from('public_profiles')
+                .select(PUBLIC_PROFILE_COLUMNS)
                 .eq('id', partnerId)
-                .single(),
+                .maybeSingle(),
               supabase
                 .from('lifestyle_preferences')
                 .select('*')

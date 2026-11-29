@@ -66,7 +66,7 @@ export const messagingService = {
             // Fetch partner member's profile
             const { data: partnerMember } = await supabase
               .from('conversation_members')
-              .select('profile_id, profiles(id, name, image_url, photos, city, locality, profession, verified_institution)')
+              .select('profile_id, profiles:public_profiles(id, name, image_url, photos, city, locality, profession, verified_institution)')
               .eq('conversation_id', row.conversation_id)
               .neq('profile_id', currentUserId)
               .maybeSingle();

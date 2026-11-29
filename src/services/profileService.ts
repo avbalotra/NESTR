@@ -1,5 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import type { Database } from '../types/database.types';
+import { PUBLIC_PROFILE_COLUMNS, type Database } from '../types/database.types';
 import {
   SAMPLE_PROFILES,
   SAMPLE_LIFESTYLES,
@@ -146,7 +146,31 @@ export function calculateCompletionPercentage(
 
 export const profileService = {
   /**
-   * Fetch resident profile by ID (supports pre-launch sample profiles)
+   * Fetch the signed-in user's OWN full profile from the base table
+   * (RLS: owner or admin only). Use this for AuthContext / settings.
+   */
+  async getOwnProfile(userId: string): Promise<ProfileRow | null> {
+    if (!userId || !isSupabaseConfigured) return null;
+
+    // Key shares the `profile:<id>` prefix so updateProfile's invalidation clears it.
+    return getCachedOrFetch(`profile:${userId}:self`, async () => {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
+
+      if (error) {
+        console.warn('Error fetching own profile:', error.message);
+        return null;
+      }
+      return data;
+    }, 30000);
+  },
+
+  /**
+   * Fetch another resident's PUBLIC profile by ID from the PII-free
+   * public_profiles view (supports pre-launch sample profiles).
    */
   async getProfile(profileId: string): Promise<ProfileRow | null> {
     if (!profileId) return null;
@@ -160,16 +184,16 @@ export const profileService = {
 
     return getCachedOrFetch(`profile:${profileId}`, async () => {
       const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
+        .from('public_profiles')
+        .select(PUBLIC_PROFILE_COLUMNS)
         .eq('id', profileId)
-        .single();
+        .maybeSingle();
 
       if (error) {
         console.warn('Error fetching profile:', error.message);
         return null;
       }
-      return data;
+      return data as unknown as ProfileRow | null;
     }, 30000);
   },
 
@@ -185,8 +209,8 @@ export const profileService = {
 
       if (isSupabaseConfigured) {
         let query = supabase
-          .from('profiles')
-          .select('*')
+          .from('public_profiles')
+          .select(PUBLIC_PROFILE_COLUMNS)
           .eq('onboarding_completed', true)
           .order('created_at', { ascending: false });
 
@@ -198,7 +222,7 @@ export const profileService = {
         if (error) {
           console.warn('Error querying discover profiles:', error.message);
         } else if (data) {
-          realProfiles = data;
+          realProfiles = data as unknown as ProfileRow[];
         }
       }
 

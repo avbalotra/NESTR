@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { User, Session } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { authService } from '../services/authService';
+import { invalidateCache } from '../utils/queryCache';
 import {
   profileService,
   type ProfileRow,
@@ -49,7 +50,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!isSupabaseConfigured) return;
     try {
       let [fetchedProfile, fetchedLifestyle] = await Promise.all([
-        profileService.getProfile(userId),
+        profileService.getOwnProfile(userId),
         profileService.getLifestyle(userId),
       ]);
 
@@ -65,7 +66,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           budget: 20000,
           onboarding_completed: false,
         });
-        fetchedProfile = await profileService.getProfile(userId);
+        invalidateCache(`profile:${userId}`); // drop the cached null
+        fetchedProfile = await profileService.getOwnProfile(userId);
       }
 
       setProfile(fetchedProfile);

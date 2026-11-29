@@ -110,7 +110,7 @@ export const propertyService = {
             available_room_type,
             created_at,
             updated_at,
-            profiles:owner_id (
+            profiles:public_profiles!owner_id (
               id,
               name,
               photos,
@@ -204,7 +204,7 @@ export const propertyService = {
             available_room_type,
             created_at,
             updated_at,
-            profiles:owner_id (
+            profiles:public_profiles!owner_id (
               id,
               name,
               photos,
@@ -584,14 +584,14 @@ export const propertyService = {
               images,
               room_type
             ),
-            requester:requester_id (
+            requester:public_profiles!requester_id (
               id,
               name,
               photos,
               image_url,
               locality
             ),
-            host:host_id (
+            host:public_profiles!host_id (
               id,
               name,
               photos,
