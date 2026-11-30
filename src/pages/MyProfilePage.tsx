@@ -297,7 +297,7 @@ const MyProfilePage: React.FC = () => {
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-white/95 backdrop-blur-2xl border border-[#345348]/20 text-[#252B28] text-xs font-semibold shadow-minimal-md flex items-center gap-2"
+            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-white/95 border border-[#345348]/20 text-[#252B28] text-xs font-semibold shadow-minimal-md flex items-center gap-2"
           >
             <CheckCircle2 className="w-4 h-4 text-[#345348]" />
             <span>Profile and all 6 photographs updated in Supabase!</span>
@@ -616,7 +616,7 @@ const MyProfilePage: React.FC = () => {
 
                 {/* Photo slot index pill */}
                 {displayPhotos.length > 0 && (
-                  <div className="absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold text-white bg-black/60 backdrop-blur-md">
+                  <div className="absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold text-white bg-black/60">
                     Photo {selectedPhotoIndex + 1} of {displayPhotos.length}
                   </div>
                 )}

@@ -1,4 +1,6 @@
+import { requestUnreadRefresh } from '../utils/unreadEvents';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { uniqueChannelName } from '../lib/realtime';
 import type { Database } from '../types/database.types';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { getCachedOrFetch, invalidateCache } from '../utils/queryCache';
@@ -66,7 +68,7 @@ export const messagingService = {
             // Fetch partner member's profile
             const { data: partnerMember } = await supabase
               .from('conversation_members')
-              .select('profile_id, profiles(id, name, image_url, photos, city, locality, profession, verified_institution)')
+              .select('profile_id, profiles:public_profiles(id, name, image_url, photos, city, locality, profession, verified_institution)')
               .eq('conversation_id', row.conversation_id)
               .neq('profile_id', currentUserId)
               .maybeSingle();
@@ -260,6 +262,8 @@ export const messagingService = {
       .eq('profile_id', profileId);
 
     invalidateCache('conversations:');
+    // Badge also updates via realtime on conversation_members; this covers realtime being off.
+    requestUnreadRefresh();
   },
 
   /**
@@ -272,7 +276,7 @@ export const messagingService = {
     if (!isSupabaseConfigured || !conversationId) return null;
 
     const channel = supabase
-      .channel(`chat:${conversationId}`)
+      .channel(uniqueChannelName(`chat:${conversationId}`))
       .on(
         'postgres_changes',
         {

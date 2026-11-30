@@ -103,33 +103,16 @@ export const DiscoverPage: React.FC = () => {
   const loadProfiles = useCallback(async () => {
     setLoading(true);
     try {
-      const [fetchedProfiles, reviewedIds] = await Promise.all([
-        profileService.getDiscoverProfiles('Pune', 0, 50),
-        user ? matchingService.getPassedOrLikedUserIds(user.id) : Promise.resolve([]),
-      ]);
+      // One RPC: profile + lifestyle, already excluding self / reviewed / blocked.
+      const feed = await profileService.getDiscoverFeed('Pune', 0, 50);
 
-      const reviewedSet = new Set(reviewedIds);
-
-      // Exclude self and already reviewed residents
-      const eligibleProfiles = fetchedProfiles.filter(p => {
-        if (user && p.id === user.id) return false;
-        if (reviewedSet.has(p.id)) return false;
-        return true;
-      });
-
-      // Enrich with lifestyle preferences and deterministic compatibility concurrently
-      const enriched: EnrichedDiscoverProfile[] = await Promise.all(
-        eligibleProfiles.map(async p => {
-          const lifestyle = await profileService.getLifestyle(p.id);
-          const compatibility = matchingService.calculateFromRows(
-            myProfile,
-            myLifestyle,
-            p,
-            lifestyle
-          );
-          return { profile: p, lifestyle, compatibility };
-        })
-      );
+      const enriched: EnrichedDiscoverProfile[] = feed
+        .filter(({ profile: p }) => !(user && p.id === user.id))
+        .map(({ profile: p, lifestyle }) => ({
+          profile: p,
+          lifestyle,
+          compatibility: matchingService.calculateFromRows(myProfile, myLifestyle, p, lifestyle),
+        }));
 
       setRawProfiles(enriched);
       setDeckIndex(0);
@@ -555,7 +538,7 @@ export const DiscoverPage: React.FC = () => {
         {/* 1. TOP "ACTIVE IN PUNE" AVATAR RAIL                                      */}
         {/* ========================================================================= */}
         {!loading && filteredProfiles.length > 0 && (
-          <div className="mb-8 bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border border-[#E9EBE6] shadow-minimal-sm">
+          <div className="mb-8 bg-white/95 rounded-3xl p-4 sm:p-5 border border-[#E9EBE6] shadow-minimal-sm">
             <div className="flex items-center justify-between mb-3 px-1">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#345348] animate-pulse" />
@@ -809,7 +792,7 @@ export const DiscoverPage: React.FC = () => {
                             alt={`${p.name} face slot 2`}
                             className="w-full h-full object-cover"
                           />
-                          <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-semibold text-white">
+                          <div className="absolute bottom-3 left-3 bg-black/60 px-2.5 py-1 rounded-full text-[10px] font-semibold text-white">
                             Portrait · Slot 2
                           </div>
                         </div>
@@ -821,7 +804,7 @@ export const DiscoverPage: React.FC = () => {
                               alt={`${p.name} face slot 3`}
                               className="w-full h-full object-cover"
                             />
-                            <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-semibold text-white">
+                            <div className="absolute bottom-3 left-3 bg-black/60 px-2.5 py-1 rounded-full text-[10px] font-semibold text-white">
                               Portrait · Slot 3
                             </div>
                           </div>
@@ -1041,7 +1024,7 @@ export const DiscoverPage: React.FC = () => {
 
                           {/* Top Pill: Resident Avatar + Locality + Compact Connect Pill */}
                           <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                            <span className="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-semibold flex items-center border border-white/20">
+                            <span className="px-2.5 py-1 rounded-full bg-black/55 text-white text-[11px] font-semibold flex items-center border border-white/20">
                               <img
                                 src={photoUrl}
                                 alt=""

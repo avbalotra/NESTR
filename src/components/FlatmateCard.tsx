@@ -256,7 +256,7 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
                 alt={profile.name}
                 loading={index < 4 ? 'eager' : 'lazy'}
                 decoding="async"
-                fetchPriority={index === 0 ? 'high' : 'auto'}
+                {...{ fetchpriority: index === 0 ? 'high' : 'auto' }}
                 className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
               />
 
@@ -316,7 +316,7 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
               )}
 
               {/* Photo Counter Badge (Top Left) */}
-              <div className="absolute top-6 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-black/45 backdrop-blur-md shadow-minimal-xs border border-white/20">
+              <div className="absolute top-6 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-black/60 shadow-minimal-xs border border-white/20">
                 <span>{currentPhotoIdx + 1} / {totalPhotos}</span>
               </div>
 

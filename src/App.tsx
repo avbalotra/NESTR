@@ -1,6 +1,7 @@
 import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { UnreadProvider } from './context/UnreadContext';
 import GlassAppShell from './components/layout/GlassAppShell';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import PublicOnlyRoute from './components/auth/PublicOnlyRoute';
@@ -49,7 +50,8 @@ const ScrollToTop: React.FC = () => {
 const App: React.FC = () => (
   <ErrorBoundary>
     <AuthProvider>
-      <Router>
+    <UnreadProvider>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToTop />
         <RouteProgressBar />
         <NotificationPillToast />
@@ -183,6 +185,7 @@ const App: React.FC = () => (
         </Suspense>
       </GlassAppShell>
     </Router>
+    </UnreadProvider>
   </AuthProvider>
 </ErrorBoundary>
 );
