@@ -38,6 +38,7 @@ import { monetizationService } from '../services/monetizationService';
 import { UrgencyPassBanner } from '../components/monetization/UrgencyPassBanner';
 import { TrustBadgeStrip } from '../components/TrustBadgeStrip';
 import type { UserPassRow } from '../types/database.types';
+import DatePicker, { isoDate } from '../components/common/DatePicker';
 
 const puneLocalities = [
   'Baner',
@@ -941,11 +942,11 @@ const MyProfilePage: React.FC = () => {
                 <div>
                   <label className="text-xs font-bold text-[#252B28] block mb-1.5">Target Move-in Date</label>
                   {isEditing ? (
-                    <input
-                      type="date"
+                    <DatePicker
                       value={formData.moveInDate}
-                      onChange={e => setFormData({ ...formData, moveInDate: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-[#F8F7F3] border border-[#E9EBE6] text-sm text-[#252B28] focus:outline-none focus:border-[#345348] focus:bg-white transition shadow-minimal-xs"
+                      onChange={v => setFormData({ ...formData, moveInDate: v })}
+                      placeholder="Pick a move-in date"
+                      min={isoDate()}
                     />
                   ) : (
                     <p className="text-sm font-bold text-[#252B28] px-1 py-1">{formData.moveInDate || 'Flexible'}</p>
