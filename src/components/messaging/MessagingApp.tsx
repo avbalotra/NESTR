@@ -61,6 +61,7 @@ import {
   playTap,
 } from '../../utils/soundEngine';
 import type { Database } from '../../types/database.types';
+import DatePicker, { isoDate } from '../common/DatePicker';
 
 type MessageRow = Database['public']['Tables']['messages']['Row'];
 
@@ -1542,11 +1543,12 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
 
                 <div>
                   <label className="block font-bold text-[#1C221F] mb-1">Target Move-in Date</label>
-                  <input
-                    type="date"
+                  <DatePicker
+                    size="sm"
                     value={proposeMoveInDate}
-                    onChange={e => setProposeMoveInDate(e.target.value)}
-                    className="w-full p-2.5 bg-[#F8F7F3] border border-[#252B28]/10 rounded-xl text-[#1C221F]"
+                    onChange={setProposeMoveInDate}
+                    placeholder="Pick a move-in date"
+                    min={isoDate()}
                   />
                 </div>
 
