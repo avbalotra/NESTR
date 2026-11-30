@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { uniqueChannelName } from '../lib/realtime';
 import { useAuth } from './AuthContext';
 import { UNREAD_REFRESH_EVENT } from '../utils/unreadEvents';
 
@@ -55,7 +56,7 @@ export const UnreadProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     if (!isSupabaseConfigured || !userId) return;
 
     const channel = supabase
-      .channel(`unread:${userId}`)
+      .channel(uniqueChannelName(`unread:${userId}`))
       // RLS scopes realtime rows to conversations the user can read.
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
         const senderId = (payload.new as { sender_id?: string } | null)?.sender_id;

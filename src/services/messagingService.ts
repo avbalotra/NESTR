@@ -1,5 +1,6 @@
 import { requestUnreadRefresh } from '../utils/unreadEvents';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { uniqueChannelName } from '../lib/realtime';
 import type { Database } from '../types/database.types';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { getCachedOrFetch, invalidateCache } from '../utils/queryCache';
@@ -275,7 +276,7 @@ export const messagingService = {
     if (!isSupabaseConfigured || !conversationId) return null;
 
     const channel = supabase
-      .channel(`chat:${conversationId}`)
+      .channel(uniqueChannelName(`chat:${conversationId}`))
       .on(
         'postgres_changes',
         {
