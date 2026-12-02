@@ -196,7 +196,7 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ delay: Math.min(index, 6) * 0.04, duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
       className="group bg-white max-w-[540px] w-full mx-auto rounded-3xl overflow-hidden shadow-[0_1px_2px_rgba(36,59,53,0.03),0_8px_24px_-4px_rgba(36,59,53,0.05)] border border-[#E9EBE6]/80 hover:shadow-minimal-hover hover:border-[#DCE7DC] hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between relative text-[#252B28]"
     >
       {/* Toast Feedback */}

@@ -281,7 +281,6 @@ export const MatchesPage: React.FC = () => {
                   key={item.connectionId}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
                   className="bg-white rounded-[28px] overflow-hidden border border-[#252B28]/[0.08] shadow-[0_2px_8px_rgba(27,45,40,0.03),0_16px_40px_-12px_rgba(27,45,40,0.07)] hover:shadow-[0_4px_16px_rgba(27,45,40,0.05),0_24px_48px_-12px_rgba(27,45,40,0.10)] transition-all group flex flex-col justify-between"
                 >
                   <div>

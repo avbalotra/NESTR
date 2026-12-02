@@ -115,6 +115,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       loadedForUserId = nextUser.id;
+      // Until the profile arrives we can't tell if onboarding is done. Without this, the route
+      // guards send onboarded users through /onboarding right after login.
+      setLoading(true);
       if (deferred) clearTimeout(deferred);
       deferred = setTimeout(() => {
         deferred = null;

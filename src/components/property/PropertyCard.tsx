@@ -62,7 +62,6 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{
-        delay: Math.min(index, 6) * 0.04,
         duration: 0.36,
         ease: [0.22, 1, 0.36, 1],
       }}

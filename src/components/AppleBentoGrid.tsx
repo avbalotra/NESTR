@@ -303,7 +303,7 @@ export const AppleBentoGrid: React.FC = () => {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${displayedCompat.breakdown.sleep}%` }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                 </div>
@@ -322,7 +322,7 @@ export const AppleBentoGrid: React.FC = () => {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${displayedCompat.breakdown.cleanliness}%` }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                 </div>
@@ -341,7 +341,7 @@ export const AppleBentoGrid: React.FC = () => {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${displayedCompat.breakdown.social}%` }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.19 }}
+                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                 </div>
@@ -360,7 +360,7 @@ export const AppleBentoGrid: React.FC = () => {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${displayedCompat.breakdown.budget}%` }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.26 }}
+                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                 </div>
