@@ -1,5 +1,5 @@
 /**
- * NESTR In-Memory Query & Route Preload Cache
+ * TrueNest In-Memory Query & Route Preload Cache
  *
  * Provides:
  * 1. Zero-dependency stale-while-revalidate data cache (getCachedOrFetch).

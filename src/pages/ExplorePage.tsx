@@ -935,7 +935,7 @@ export const ExplorePage: React.FC = () => {
               No verified homes match this filter
             </h3>
             <p className="text-xs sm:text-sm text-[#5A6560] mt-2 mb-6 leading-relaxed max-w-md mx-auto">
-              NESTR displays physically inspected residences direct from authentic hosts. Adjust your filters or be the first to list a verified room in this area.
+              TrueNest displays physically inspected residences direct from authentic hosts. Adjust your filters or be the first to list a verified room in this area.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
@@ -1164,7 +1164,7 @@ export const ExplorePage: React.FC = () => {
                             10-Second Physical Space Walkthrough
                           </span>
                           <span className="text-[10px] text-[#345348] font-semibold">
-                            {inspectingProperty.space_verified ? 'Verified Space · Inspected by NESTR Safety' : 'Continuous Live Camera Capture'}
+                            {inspectingProperty.space_verified ? 'Verified Space · Inspected by TrueNest Safety' : 'Continuous Live Camera Capture'}
                           </span>
                         </div>
                       </div>

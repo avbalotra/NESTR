@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * NESTR 11.0 — Lightweight Editorial Page Skeleton
+ * TrueNest 11.0 — Lightweight Editorial Page Skeleton
  * Displayed during Suspense code-split chunk transitions.
  * Eliminates layout shift and uses Warm Ivory tokens (#F8F7F3, #E9EBE6).
  */

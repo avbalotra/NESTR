@@ -14,7 +14,7 @@ export const isSupabaseConfigured = Boolean(
 // Diagnostic warning for production / staging deployments
 if (!isSupabaseConfigured && typeof window !== 'undefined') {
   console.warn(
-    '[NESTR Vercel Deployment] Supabase environment variables (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY) are missing or set to placeholders. Set these in Vercel Project Settings > Environment Variables.'
+    '[TrueNest Vercel Deployment] Supabase environment variables (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY) are missing or set to placeholders. Set these in Vercel Project Settings > Environment Variables.'
   );
 }
 

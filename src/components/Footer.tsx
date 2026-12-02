@@ -7,7 +7,7 @@ export const Footer: React.FC = () => (
     <div className="max-w-[1360px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A6560]">
       <div className="flex items-center gap-2">
         <BrandLogo size={18} theme="light" />
-        <span className="font-serif font-bold text-sm text-[#1C221F] tracking-tight lowercase">nestr</span>
+        <span className="font-serif font-bold text-sm text-[#1C221F] tracking-tight">TrueNest</span>
         <span className="text-[#5A6560]">·</span>
         <span className="font-medium">Pune</span>
         <span className="text-[#5A6560]">·</span>

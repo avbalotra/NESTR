@@ -54,7 +54,7 @@ const INSTITUTION_MAP: Record<string, string> = {
 
 /**
  * Validates domain and extracts high-trust organization name
- * DPDP Compliant: NESTR NEVER stores or publicly exposes raw email addresses.
+ * DPDP Compliant: TrueNest NEVER stores or publicly exposes raw email addresses.
  */
 export function extractInstitutionFromEmail(email: string): {
   isValid: boolean;

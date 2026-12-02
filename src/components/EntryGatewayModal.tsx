@@ -131,7 +131,7 @@ export const EntryGatewayModal: React.FC<EntryGatewayModalProps> = ({
               <span>Choose Your Pune Journey</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-black text-[#14221E] tracking-tight leading-tight">
-              Welcome to <span className="italic font-normal text-[#345348]">NESTR</span>
+              Welcome to <span className="italic font-normal text-[#345348]">TrueNest</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#5A6560] mt-1.5 leading-relaxed font-sans">
               Select how you want to begin. You can switch or list spaces at any time.

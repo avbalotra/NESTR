@@ -1011,7 +1011,7 @@ export const LivingOsWorkspace: React.FC<LivingOsWorkspaceProps> = ({
                 <div className="p-4 bg-[#F8F7F3] rounded-2xl border border-[#252B28]/10 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold uppercase tracking-wider text-[10px] text-[#345348]">
-                      NESTR Certified Move-In Record
+                      TrueNest Certified Move-In Record
                     </span>
                     <span className="font-mono text-[10px] text-[#5A6560]">
                       {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}

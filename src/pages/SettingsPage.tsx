@@ -227,7 +227,7 @@ const SettingsPage: React.FC = () => {
             </div>
 
             <p className="text-xs text-[#858C87] leading-relaxed mb-4">
-              NESTR features an enterprise-grade backend architecture. All schemas, migrations, and WebSocket channels for Realtime messaging are configured and connected.
+              TrueNest features an enterprise-grade backend architecture. All schemas, migrations, and WebSocket channels for Realtime messaging are configured and connected.
             </p>
 
             <div className="p-3.5 bg-[#F8F7F3] rounded-2xl border border-[#E9EBE6] text-[11px] text-[#252B28] font-mono flex items-center justify-between">

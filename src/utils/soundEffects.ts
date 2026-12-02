@@ -1,5 +1,5 @@
 /**
- * Backward-compatible bridge to the unified NESTR Acoustic Sound Engine.
+ * Backward-compatible bridge to the unified TrueNest Acoustic Sound Engine.
  */
 export * from './soundEngine';
 import { soundEngine } from './soundEngine';

@@ -79,7 +79,7 @@ const FlatmateCarousel: React.FC = () => {
               Pune Resident Cohort Now Onboarding
             </h3>
             <p className="text-xs sm:text-sm text-[#858C87] max-w-xl mx-auto leading-relaxed mb-8">
-              NESTR operates strictly with genuine human residents. We never populate directories with synthetic users or simulated personas. Complete your mandatory 6-photo profile to be matched with verified working professionals in Pune.
+              TrueNest operates strictly with genuine human residents. We never populate directories with synthetic users or simulated personas. Complete your mandatory 6-photo profile to be matched with verified working professionals in Pune.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link

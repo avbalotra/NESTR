@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * NESTR 10.0 — Minimal Ambient Background
+ * TrueNest 10.0 — Minimal Ambient Background
  * Soft warm-ivory canvas with subtle airy lighting and restrained architectural elegance.
  */
 // Each layer mirrors one old disc: same centre, same colour, radius ≈ disc radius + ~2σ of its blur.

@@ -113,7 +113,7 @@ export const LeaveLicenseGeneratorModal: React.FC<LeaveLicenseGeneratorModalProp
               </div>
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#345348] block">
-                  NESTR Legal Architecture
+                  TrueNest Legal Architecture
                 </span>
                 <h3 className="font-serif font-bold text-lg text-[#14221E] leading-tight">
                   Maharashtra Leave & License Agreement (Section 55 Compliance)
@@ -266,7 +266,7 @@ export const LeaveLicenseGeneratorModal: React.FC<LeaveLicenseGeneratorModalProp
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-[#345348]" />
                     <span className="text-xs font-bold">
-                      Document Prepared & Certified on NESTR Legal Shield
+                      Document Prepared & Certified on TrueNest Legal Shield
                     </span>
                   </div>
 
@@ -296,7 +296,7 @@ export const LeaveLicenseGeneratorModal: React.FC<LeaveLicenseGeneratorModalProp
                       Under Section 55 of the Maharashtra Rent Control Act, 1999
                     </p>
                     <div className="pt-2 text-[11px] font-mono font-semibold text-[#345348]">
-                      NESTR Certified Verification Reference: {generatedDoc?.id || 'LL-PUNE-2026-X'}
+                      TrueNest Certified Verification Reference: {generatedDoc?.id || 'LL-PUNE-2026-X'}
                     </div>
                   </div>
 

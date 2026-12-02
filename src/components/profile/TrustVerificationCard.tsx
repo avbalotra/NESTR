@@ -204,7 +204,7 @@ export const TrustVerificationCard: React.FC<TrustVerificationCardProps> = ({
           </div>
           <div>
             <h3 className="text-base font-serif text-[#243B35] leading-snug">
-              NESTR Trust & Identity
+              TrueNest Trust & Identity
             </h3>
             <p className="text-xs text-[#858C87] mt-0.5">
               Verified resident status & human liveness check
@@ -291,7 +291,7 @@ export const TrustVerificationCard: React.FC<TrustVerificationCardProps> = ({
             className="w-full mt-2 py-2.5 px-4 rounded-2xl bg-[#243B35] hover:bg-[#1a2b26] active:scale-[0.98] text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-minimal-sm"
           >
             <Camera className="w-4 h-4 text-[#DCE7DC]" />
-            <span>{status === 'resubmission_required' ? 'Re-record Video Selfie' : 'Get NESTR Verified'}</span>
+            <span>{status === 'resubmission_required' ? 'Re-record Video Selfie' : 'Get TrueNest Verified'}</span>
           </button>
         )}
       </div>
@@ -310,7 +310,7 @@ export const TrustVerificationCard: React.FC<TrustVerificationCardProps> = ({
               <div className="p-3.5 rounded-2xl bg-[#F8F7F3] border border-[#E9EBE6] text-xs text-[#252B28] flex items-start gap-2.5">
                 <Lock className="w-4 h-4 text-[#345348] shrink-0 mt-0.5" />
                 <div className="text-[11px] leading-relaxed">
-                  <strong className="font-bold text-[#243B35]">Zero Aadhaar / Govt ID Policy:</strong> In compliance with Indian data privacy minimization (DPDP Act), NESTR never asks for or stores government ID numbers. Verification is conducted purely through an ephemeral spoken video selfie challenge.
+                  <strong className="font-bold text-[#243B35]">Zero Aadhaar / Govt ID Policy:</strong> In compliance with Indian data privacy minimization (DPDP Act), TrueNest never asks for or stores government ID numbers. Verification is conducted purely through an ephemeral spoken video selfie challenge.
                 </div>
               </div>
 
@@ -356,12 +356,12 @@ export const TrustVerificationCard: React.FC<TrustVerificationCardProps> = ({
                   capture="user"
                   onChange={handleFileChange}
                   className="hidden"
-                  id="nestr-video-selfie-input"
+                  id="truenest-video-selfie-input"
                 />
 
                 {!selectedFile ? (
                   <label
-                    htmlFor="nestr-video-selfie-input"
+                    htmlFor="truenest-video-selfie-input"
                     className="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-dashed border-[#CCD2C9] hover:border-[#345348] bg-[#F8F7F3] hover:bg-[#F2F4EE] transition cursor-pointer text-center group"
                   >
                     <div className="w-12 h-12 rounded-2xl bg-white border border-[#E9EBE6] flex items-center justify-center text-[#345348] group-hover:scale-105 transition shadow-minimal-xs mb-2">

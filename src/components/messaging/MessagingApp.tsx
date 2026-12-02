@@ -363,10 +363,10 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
         'Inappropriate messaging or behavior',
         `Reported directly from chat conversation ${activeConvId}`
       );
-      setToastMessage('Report submitted to NESTR Trust & Safety for review.');
+      setToastMessage('Report submitted to TrueNest Trust & Safety for review.');
     } catch (err) {
       console.error('Error reporting user:', err);
-      setToastMessage('Report submitted to NESTR Trust & Safety for review.');
+      setToastMessage('Report submitted to TrueNest Trust & Safety for review.');
     }
     setTimeout(() => setToastMessage(null), 3000);
   };
@@ -644,7 +644,7 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
               </div>
               <h4 className="text-sm font-serif font-bold text-[#243B35]">No conversations yet</h4>
               <p className="text-xs text-[#858C87] mt-1.5 mb-4 leading-relaxed">
-                Connect with mutual matches to begin messaging. NESTR never simulates fake incoming chats or automated bots.
+                Connect with mutual matches to begin messaging. TrueNest never simulates fake incoming chats or automated bots.
               </p>
               <Link
                 to="/matches"
@@ -698,7 +698,7 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
                       )}
                     </div>
                     <p className="text-[11px] text-[#858C87] truncate">
-                      {conv.lastMessageText || 'Connected on NESTR'}
+                      {conv.lastMessageText || 'Connected on TrueNest'}
                     </p>
                     <p className="text-[10px] text-[#345348] font-semibold mt-0.5 truncate">
                       {conv.partnerProfile.locality}, {conv.partnerProfile.city}
@@ -880,7 +880,7 @@ export const MessagingApp: React.FC<MessagingAppProps> = ({ initialContactId }) 
                         className="w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 text-rose-600 transition"
                       >
                         <Flag className="w-3.5 h-3.5" />
-                        <span>Report to NESTR</span>
+                        <span>Report to TrueNest</span>
                       </button>
                     </div>
                   )}

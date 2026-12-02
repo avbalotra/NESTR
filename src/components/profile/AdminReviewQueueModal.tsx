@@ -215,7 +215,7 @@ export const AdminReviewQueueModal: React.FC<AdminReviewQueueModalProps> = ({
 
   const handleSelectWalkthrough = async (prop: PropertyWithHost) => {
     setSelectedWalkthrough(prop);
-    setMeetingLinkInput(prop.inspection_meeting_link || 'https://meet.google.com/nestr-pune-inspection');
+    setMeetingLinkInput(prop.inspection_meeting_link || 'https://meet.google.com/truenest-pune-inspection');
     setLoadingWalkthroughUrl(true);
     try {
       if (prop.walkthrough_video_path) {
@@ -353,7 +353,7 @@ export const AdminReviewQueueModal: React.FC<AdminReviewQueueModalProps> = ({
             </div>
             <div>
               <h2 className="text-base font-serif text-[#243B35]">
-                NESTR Trust & Safety Review Queue
+                TrueNest Trust & Safety Review Queue
               </h2>
               <div className="flex items-center gap-2 mt-0.5">
                 <button
@@ -638,7 +638,7 @@ export const AdminReviewQueueModal: React.FC<AdminReviewQueueModalProps> = ({
                     </span>
                     <p className="text-[11px] leading-relaxed">
                       Confirm that the facial features in the live selfie match the photo on the student/work ID.
-                      When you approve, NESTR's auto-purge permanently deletes the raw selfie and ID proof from storage.
+                      When you approve, TrueNest's auto-purge permanently deletes the raw selfie and ID proof from storage.
                     </p>
                   </div>
 
@@ -1073,7 +1073,7 @@ export const AdminReviewQueueModal: React.FC<AdminReviewQueueModalProps> = ({
                         type="text"
                         value={meetingLinkInput}
                         onChange={e => setMeetingLinkInput(e.target.value)}
-                        placeholder="https://meet.google.com/nestr-pune-inspection"
+                        placeholder="https://meet.google.com/truenest-pune-inspection"
                         className="w-full px-3 py-2 rounded-xl bg-[#F8F7F3] border border-[#E9EBE6] text-xs font-mono text-[#14221E] focus:outline-none focus:border-[#345348]"
                       />
                     </div>

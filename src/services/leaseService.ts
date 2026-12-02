@@ -177,7 +177,7 @@ Jurisdiction: Pune Municipal Corporation (PMC), Maharashtra
    - Notice Period for Exit: 30 days written notice with replacement resident alignment
 
 4. BINDING COVENANT:
-   Both co-tenants agree to maintain mutual cleanliness, respect the Pune housing society bylaws, and split shared operational expenses on the 1st of every calendar month through NESTR Living OS.
+   Both co-tenants agree to maintain mutual cleanliness, respect the Pune housing society bylaws, and split shared operational expenses on the 1st of every calendar month through TrueNest Living OS.
 `.trim();
   },
 };

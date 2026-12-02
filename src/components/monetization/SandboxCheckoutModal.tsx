@@ -74,7 +74,7 @@ export const SandboxCheckoutModal: React.FC<SandboxCheckoutModalProps> = ({
               </div>
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#345348] block">
-                  NESTR Secure Checkout
+                  TrueNest Secure Checkout
                 </span>
                 <h3 className="font-serif font-bold text-lg text-[#14221E] leading-tight">
                   {title}

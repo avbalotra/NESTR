@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // NESTR Design System: "Warm Editorial Living"
+        // TrueNest Design System: "Warm Editorial Living"
         nestr: {
           ivory: "#F8F7F3",
           white: "#FFFFFF",

@@ -12,7 +12,7 @@ export interface GlassAppShellProps {
 }
 
 /**
- * NESTR 11.0 — Global Application Shell
+ * TrueNest 11.0 — Global Application Shell
  * Design inspiration: Airbnb × Hinge
  * Light-first layout (#F8F7F3), architectural borders (#E9EBE6),
  * responsive desktop top navigation & mobile bottom navigation.

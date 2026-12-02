@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('NESTR Uncaught Application Error:', error, errorInfo);
+    console.error('TrueNest Uncaught Application Error:', error, errorInfo);
     this.setState({ errorInfo });
   }
 
@@ -66,7 +66,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#345348] block mb-1">
-              NESTR Protection Shield
+              TrueNest Protection Shield
             </span>
 
             <h2 className="font-serif font-bold text-2xl text-[#14221E] mb-2 leading-tight">
@@ -74,7 +74,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </h2>
 
             <p className="text-xs text-[#5A6560] leading-relaxed mb-6">
-              NESTR caught an unexpected interface exception. Your saved data, verified badges, and living ledger records remain safely secured in Supabase.
+              TrueNest caught an unexpected interface exception. Your saved data, verified badges, and living ledger records remain safely secured in Supabase.
             </p>
 
             {/* Action Buttons */}

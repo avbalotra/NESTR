@@ -642,7 +642,7 @@ export const SixPhotoUploader: React.FC<SixPhotoUploaderProps> = ({
             <strong className="text-[#252B28]">Mandatory Discovery System:</strong> Uploading all 6 photos (3 face portraits + 3 lifestyle photos) is required before onboarding can be completed. Photo 1 serves as your primary profile picture.
           </p>
           <p className="leading-relaxed text-[11px] text-[#858C87]">
-            <strong>Privacy Minimization Note:</strong> Do not upload government IDs or documents into this photo gallery. In compliance with the DPDP Act, NESTR never collects government identity numbers; identity verification is conducted strictly via private challenge-phrase video selfie liveness checks.
+            <strong>Privacy Minimization Note:</strong> Do not upload government IDs or documents into this photo gallery. In compliance with the DPDP Act, TrueNest never collects government identity numbers; identity verification is conducted strictly via private challenge-phrase video selfie liveness checks.
           </p>
         </div>
       </div>

@@ -100,7 +100,7 @@ export const LoginPage: React.FC = () => {
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
-            alt="NESTR Minimal Living Space"
+            alt="TrueNest Minimal Living Space"
             className="w-full h-full object-cover object-center filter saturate-[0.85] contrast-[1.05]"
           />
           {/* Subtle light editorial overlay */}
@@ -117,7 +117,7 @@ export const LoginPage: React.FC = () => {
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
                 <span className="text-lg font-bold tracking-tight text-white font-display">
-                  NESTR
+                  TrueNest
                 </span>
                 <span className="text-[10px] font-bold text-[#345348] bg-[#DCE7DC] px-2 py-0.5 rounded-full">
                   Pune
@@ -431,7 +431,7 @@ export const LoginPage: React.FC = () => {
             {/* Create Account Link */}
             <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E9EBE6] text-center">
               <p className="text-xs text-[#858C87]">
-                New to NESTR?{' '}
+                New to TrueNest?{' '}
                 <Link to="/signup" className="text-[#345348] font-bold hover:underline ml-1">
                   Create resident account &rarr;
                 </Link>

@@ -6,7 +6,7 @@ import { preloadRoute } from '../../utils/queryCache';
 import { playTap } from '../../utils/soundEngine';
 
 /**
- * NESTR Responsive Mobile Bottom Dock
+ * TrueNest Responsive Mobile Bottom Dock
  * Fixed floating liquid-glass capsule for mobile viewports (< 768px).
  * 5 primary tabs: Home, Flatmates, Homes, Matches, Messages.
  * Meets >= 44x44px touch target guidelines, safe-area bottom offset, and crisp 11px typography.

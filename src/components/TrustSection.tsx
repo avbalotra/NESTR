@@ -48,7 +48,7 @@ const TrustSection: React.FC = () => (
           Your safety is built in.
         </h2>
         <p className="text-base sm:text-lg text-[#858C87] mt-3 leading-relaxed font-normal">
-          We designed every layer of NESTR around keeping you safe, respected and in control.
+          We designed every layer of TrueNest around keeping you safe, respected and in control.
         </p>
       </motion.div>
 

@@ -18,7 +18,7 @@ export const PublicOnlyRoute: React.FC<PublicOnlyRouteProps> = ({ children }) =>
           <BrandLogo size={32} theme="glass" />
         </div>
         <p className="text-xs text-[#D8C9B5] font-semibold tracking-wider uppercase animate-pulse">
-          Loading NESTR...
+          Loading TrueNest...
         </p>
       </div>
     );

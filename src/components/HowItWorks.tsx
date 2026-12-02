@@ -40,10 +40,10 @@ const HowItWorks: React.FC = () => (
       >
         <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#DCE7DC] border border-[#345348]/15 text-[#345348] text-xs font-bold uppercase tracking-wider shadow-minimal-xs">
           <span className="w-2 h-2 rounded-full bg-[#345348]" />
-          <span>The NESTR Journey</span>
+          <span>The TrueNest Journey</span>
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-[#243B35] tracking-tight leading-tight">
-          How NESTR works
+          How TrueNest works
         </h2>
         <p className="text-base sm:text-lg text-[#858C87] mt-3 leading-relaxed font-normal">
           Three simple, intentional steps to finding flatmates you will genuinely enjoy sharing a home with.

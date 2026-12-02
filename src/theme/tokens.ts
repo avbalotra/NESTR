@@ -1,5 +1,5 @@
 /**
- * NESTR 10.0 — Design Tokens
+ * TrueNest 10.0 — Design Tokens
  * Minimal Living Design System
  * 
  * Palette Distribution:

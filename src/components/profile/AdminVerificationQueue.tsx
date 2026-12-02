@@ -1,5 +1,5 @@
 /**
- * NESTR — Admin Verification Queue
+ * TrueNest — Admin Verification Queue
  * Dual-tab admin review queue for Resident Identity Liveness and Verified Space Walkthroughs.
  */
 

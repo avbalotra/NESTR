@@ -17,7 +17,7 @@ import { notificationService, type NotificationRow, type NotificationType } from
 import { playNotificationChime } from '../utils/soundEffects';
 
 // Global event bus for triggering in-app floating pill toasts
-const TOAST_EVENT = 'nestr:show-pill-toast';
+const TOAST_EVENT = 'truenest:show-pill-toast';
 
 export function triggerInAppPillToast(notification: NotificationRow) {
   if (typeof window !== 'undefined') {

@@ -68,7 +68,7 @@ export const AppNavbar: React.FC = () => {
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <span className="text-lg sm:text-2xl font-black tracking-tight text-[#243B35] leading-none font-serif">
-              NESTR
+              TrueNest
             </span>
             <span className="text-[9px] sm:text-[10px] font-bold tracking-wider uppercase text-[#345348] bg-[#DCE7DC] px-2 py-0.5 rounded-full border border-[#345348]/15">
               Pune

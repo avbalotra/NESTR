@@ -229,13 +229,13 @@ export const MatchesPage: React.FC = () => {
               No mutual matches yet
             </h3>
             <p className="text-xs sm:text-sm text-[#858C87] mt-2 mb-4 max-w-sm mx-auto leading-relaxed font-sans tracking-apple-body">
-              In NESTR, connections are formed only when two residents mutually connect. Discover other verified residents in Pune to start matching.
+              In TrueNest, connections are formed only when two residents mutually connect. Discover other verified residents in Pune to start matching.
             </p>
 
             {/* 3-Step Visual Lifecycle Explainer */}
             <div className="my-6 p-4 rounded-2xl bg-[#F8F7F3] border border-[#252B28]/10 text-left space-y-3">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#5A6560] block">
-                How NESTR Co-Living Works:
+                How TrueNest Co-Living Works:
               </span>
               <div className="grid grid-cols-1 gap-2.5 text-xs text-[#14221E]">
                 <div className="flex items-center gap-2.5">

@@ -61,8 +61,8 @@ export const GlassNavbar: React.FC<GlassNavbarProps> = ({
         setSoundActive(detail.enabled);
       }
     };
-    window.addEventListener('nestr:sound-toggle', handler);
-    return () => window.removeEventListener('nestr:sound-toggle', handler);
+    window.addEventListener('truenest:sound-toggle', handler);
+    return () => window.removeEventListener('truenest:sound-toggle', handler);
   }, []);
 
   const handleToggleSound = () => {
@@ -116,7 +116,7 @@ export const GlassNavbar: React.FC<GlassNavbarProps> = ({
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <span className="text-base font-bold tracking-tight text-[#1C221F] leading-none font-display">
-                NESTR
+                TrueNest
               </span>
               <span className="text-[10px] font-semibold text-[#345348] bg-[#DCE7DC] px-2 py-0.5 rounded-full border border-[#345348]/15">
                 Pune

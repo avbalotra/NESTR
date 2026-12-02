@@ -1,5 +1,5 @@
 /**
- * NESTR — Living Ledger Service (Re-exporting livingOsService)
+ * TrueNest — Living Ledger Service (Re-exporting livingOsService)
  * Day-1 Deposit Shield & Monthly Recurring Split Ledger
  */
 
