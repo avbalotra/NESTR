@@ -3,6 +3,7 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { uniqueChannelName } from '../lib/realtime';
 import { useAuth } from './AuthContext';
 import { UNREAD_REFRESH_EVENT } from '../utils/unreadEvents';
+import { demoChatService } from '../services/demoChatService';
 
 interface UnreadContextType {
   unreadTotal: number;
@@ -23,13 +24,16 @@ const UnreadContext = createContext<UnreadContextType>({
 export const UnreadProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = useAuth();
   const userId = user?.id ?? null;
-  const [unreadTotal, setUnreadTotal] = useState(0);
+  const [realUnread, setRealUnread] = useState(0);
+  const [demoUnread, setDemoUnread] = useState(0);
+  const unreadTotal = realUnread + demoUnread;
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestSeq = useRef(0);
 
   const fetchUnread = useCallback(async () => {
+    setDemoUnread(userId ? demoChatService.getUnreadTotal(userId) : 0);
     if (!isSupabaseConfigured || !userId) {
-      setUnreadTotal(0);
+      setRealUnread(0);
       return;
     }
     const seq = ++requestSeq.current;
@@ -39,7 +43,7 @@ export const UnreadProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       console.warn('Error fetching unread total:', error.message);
       return;
     }
-    setUnreadTotal(typeof data === 'number' ? data : Number(data) || 0);
+    setRealUnread(typeof data === 'number' ? data : Number(data) || 0);
   }, [userId]);
 
   // Coalesce bursts of realtime events into one RPC.

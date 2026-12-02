@@ -24,7 +24,6 @@ const CompatibilityPage = lazy(() => import('./pages/CompatibilityPage'));
 const ExplorePage = lazy(() => import('./pages/ExplorePage'));
 const MatchesPage = lazy(() => import('./pages/MatchesPage'));
 const MessagesPage = lazy(() => import('./pages/MessagesPage'));
-const MessageDetailPage = lazy(() => import('./pages/MessageDetailPage'));
 const MyProfilePage = lazy(() => import('./pages/MyProfilePage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 
@@ -146,19 +145,12 @@ const App: React.FC = () => (
                 </ProtectedRoute>
               }
             />
+            {/* One route, so switching chats doesn't remount the inbox */}
             <Route
-              path="/messages"
+              path="/messages/:id?"
               element={
                 <ProtectedRoute>
                   <MessagesPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/messages/:id"
-              element={
-                <ProtectedRoute>
-                  <MessageDetailPage />
                 </ProtectedRoute>
               }
             />

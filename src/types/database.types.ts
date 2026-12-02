@@ -1044,6 +1044,14 @@ export interface Database {
       };
     };
     Functions: {
+      start_conversation: {
+        Args: { p_partner_id: string };
+        Returns: string;
+      };
+      block_user: {
+        Args: { p_partner_id: string };
+        Returns: undefined;
+      };
       get_unread_total: {
         Args: Record<string, never>;
         Returns: number;

@@ -553,39 +553,12 @@ export const matchingService = {
     if (!isSupabaseConfigured) return true;
 
     try {
-      const [uA, uB] = currentUserId < targetUserId
-        ? [currentUserId, targetUserId]
-        : [targetUserId, currentUserId];
-
-      // Upsert into connections with status = 'blocked'
-      const { error: connError } = await supabase
-        .from('connections')
-        .upsert(
-          {
-            user_a_id: uA,
-            user_b_id: uB,
-            status: 'blocked',
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_a_id,user_b_id' }
-        );
-
-      if (connError) {
-        console.warn('Error setting connection status to blocked:', connError.message);
+      // Works with or without an existing connection (20261203000000_start_conversation.sql)
+      const { error } = await supabase.rpc('block_user', { p_partner_id: targetUserId });
+      if (error) {
+        console.error('Error blocking resident:', error.message);
+        return false;
       }
-
-      // Record pass in matches
-      await supabase
-        .from('matches')
-        .upsert(
-          {
-            user_id: currentUserId,
-            target_user_id: targetUserId,
-            status: 'passed',
-            created_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_id,target_user_id' }
-        );
 
       // Invalidate relevant caches so they are excluded immediately across all tabs
       invalidateCache('matches:');
