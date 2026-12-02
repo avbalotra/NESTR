@@ -183,7 +183,7 @@ export const HeroSection: React.FC = () => {
                 type="button"
                 onClick={() => {
                   playTap();
-                  navigate('/onboarding');
+                  navigate('/discover');
                 }}
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white text-[#14221E] hover:bg-[#DCE7DC] border border-white/40 text-xs font-bold shadow-minimal-md transition active:scale-[0.97] min-h-[44px]"
               >

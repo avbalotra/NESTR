@@ -369,6 +369,38 @@ export const matchingService = {
   },
 
   /**
+   * Removes a saved PASS so the person can be shown again. RLS hides rows it won't
+   * delete instead of raising an error, so success means a row came back.
+   * Needs the DELETE policy from 20261203000000_start_conversation.sql.
+   */
+  async undoPass(currentUserId: string, targetUserId: string): Promise<boolean> {
+    if (!currentUserId || !targetUserId) return false;
+    if (isSampleId(targetUserId)) return setDemoDecision(currentUserId, targetUserId, null);
+    if (!isSupabaseConfigured) return false;
+
+    try {
+      const { data, error } = await supabase
+        .from('matches')
+        .delete()
+        .eq('user_id', currentUserId)
+        .eq('target_user_id', targetUserId)
+        .eq('status', 'passed')
+        .select('id');
+
+      if (error || !data?.length) {
+        console.error('Error undoing pass:', error?.message || 'no row was deleted (missing RLS DELETE policy?)');
+        return false;
+      }
+      invalidateCache('matches:');
+      invalidateCache('discover:');
+      return true;
+    } catch (err) {
+      console.error('Error undoing pass:', err);
+      return false;
+    }
+  },
+
+  /**
    * Fetches all user IDs that currentUserId has already liked, passed, or blocked,
    * so they are never shown again in Discover deck or grid.
    * Cached with stale-while-revalidate for fast repeat navigation.
