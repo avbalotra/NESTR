@@ -21,10 +21,8 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { PUBLIC_PROFILE_COLUMNS, type Database } from '../types/database.types';
 import type { ProfileRow, LifestyleRow } from './profileService';
 import { isSampleId } from '../data/sampleData';
+import { demoLikesBack, getDemoDecisions, setDemoDecision } from './demoStore';
 import { getCachedOrFetch, invalidateCache } from '../utils/queryCache';
-
-// In-memory set of reviewed sample IDs for the active session
-const sampleReviewedSet = new Set<string>();
 
 export type MatchRow = Database['public']['Tables']['matches']['Row'];
 export type ConnectionRow = Database['public']['Tables']['connections']['Row'];
@@ -277,10 +275,10 @@ export const matchingService = {
       return { success: false, isMutual: false };
     }
 
-    // Pre-launch sample flatmate safety guard: do not pollute Supabase matches FK
+    // Demo people live in localStorage only, never in Supabase
     if (isSampleId(targetUserId)) {
-      sampleReviewedSet.add(targetUserId);
-      return { success: true, isMutual: false };
+      setDemoDecision(currentUserId, targetUserId, 'liked');
+      return { success: true, isMutual: demoLikesBack(targetUserId) };
     }
 
     if (!isSupabaseConfigured) {
@@ -337,11 +335,8 @@ export const matchingService = {
   async passUser(currentUserId: string, targetUserId: string): Promise<boolean> {
     if (!currentUserId || !targetUserId) return false;
 
-    // Pre-launch sample flatmate safety guard: do not pollute Supabase matches FK
     if (isSampleId(targetUserId)) {
-      sampleReviewedSet.add(targetUserId);
-      invalidateCache('matches:');
-      invalidateCache('discover:');
+      setDemoDecision(currentUserId, targetUserId, 'passed');
       return true;
     }
 
@@ -379,7 +374,7 @@ export const matchingService = {
    * Cached with stale-while-revalidate for fast repeat navigation.
    */
   async getPassedOrLikedUserIds(currentUserId: string): Promise<string[]> {
-    const reviewedSampleIds = Array.from(sampleReviewedSet);
+    const reviewedSampleIds = Object.keys(getDemoDecisions(currentUserId));
 
     if (!isSupabaseConfigured || !currentUserId) {
       return reviewedSampleIds;
@@ -522,6 +517,7 @@ export const matchingService = {
    */
   async blockResident(currentUserId: string, targetUserId: string): Promise<boolean> {
     if (!currentUserId || !targetUserId) return false;
+    if (isSampleId(targetUserId)) return setDemoDecision(currentUserId, targetUserId, 'blocked');
     if (!isSupabaseConfigured) return true;
 
     try {
@@ -581,6 +577,7 @@ export const matchingService = {
     details?: string
   ): Promise<boolean> {
     if (!reporterId || !reportedUserId || !reason) return false;
+    if (isSampleId(reportedUserId)) return true; // nothing to review: fictional person
     if (!isSupabaseConfigured) return true;
 
     try {

@@ -16,6 +16,7 @@ import {
   Lock,
   Clock,
 } from 'lucide-react';
+import DemoTag from '../common/DemoTag';
 import TrustBadgeStrip from '../TrustBadgeStrip';
 import type { ProfileRow, LifestyleRow } from '../../services/profileService';
 import type { CompatibilityReport } from '../../services/matchingService';
@@ -309,6 +310,7 @@ export const ResidentDossierCard: React.FC<ResidentDossierCardProps> = ({
               <span>Priority Move-In</span>
             </div>
           )}
+          <DemoTag profileId={profile.id} />
           <TrustBadgeStrip
             identityVerified={Boolean((profile as any).identity_verified || isVerified)}
             verifiedInstitution={(profile as any).verified_institution}

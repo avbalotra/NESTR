@@ -36,6 +36,7 @@ import { ResidentDossierCard } from '../components/discovery/ResidentDossierCard
 import { FloatingPillSearch } from '../components/navigation/FloatingPillSearch';
 import { triggerInAppPillToast } from '../components/NotificationCenter';
 import { playNotificationChime, playMatchChime, playTap, playBookmark } from '../utils/soundEngine';
+import { isDemoProfile } from '../data/sampleData';
 import { MICRO_CORRIDORS } from '../data/corridors';
 import { monetizationService } from '../services/monetizationService';
 import { UrgencyPassBanner } from '../components/monetization/UrgencyPassBanner';
@@ -153,7 +154,8 @@ export const DiscoverPage: React.FC = () => {
       : (p.photos && p.photos.length > 0 ? p.photos.filter(Boolean).length : 0);
     const isVerifiedResident = p.identity_verified === true || p.is_verified === true;
     const isOwner = Boolean(user?.id && p.id === user.id);
-    if ((!isVerifiedResident || photoCount < 6) && !isOwner) {
+    // Demo people (demo mode only) are exempt; the gate stays for every real profile.
+    if ((!isVerifiedResident || photoCount < 6) && !isOwner && !isDemoProfile(p.id)) {
       return false;
     }
 

@@ -18,6 +18,7 @@ import {
   Zap,
 } from 'lucide-react';
 import TrustBadgeStrip from './TrustBadgeStrip';
+import DemoTag from './common/DemoTag';
 import { useAuth } from '../context/AuthContext';
 import { calculateCompatibility } from '../utils/compatibility';
 import { matchingService } from '../services/matchingService';
@@ -319,6 +320,7 @@ export const FlatmateCard: React.FC<FlatmateCardProps> = ({
               <div className="absolute top-6 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-black/60 shadow-minimal-xs border border-white/20">
                 <span>{currentPhotoIdx + 1} / {totalPhotos}</span>
               </div>
+              <DemoTag profileId={profile.id} className="absolute top-12 left-3 z-10" />
 
               {/* Sage Explainable Compatibility Pill (Top Right, Clickable) */}
               <button

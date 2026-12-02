@@ -179,8 +179,8 @@ export const profileService = {
   async getProfile(profileId: string): Promise<ProfileRow | null> {
     if (!profileId) return null;
 
-    // Check pre-launch sample profiles
-    if (ENABLE_SAMPLE_DATA && isSampleId(profileId)) {
+    // Demo people are local only (the list is empty when demo mode is off)
+    if (isSampleId(profileId)) {
       return SAMPLE_PROFILES.find(p => p.id === profileId) || null;
     }
 
@@ -262,8 +262,7 @@ export const profileService = {
   async getLifestyle(profileId: string): Promise<LifestyleRow | null> {
     if (!profileId) return null;
 
-    // Check pre-launch sample lifestyles
-    if (ENABLE_SAMPLE_DATA && isSampleId(profileId)) {
+    if (isSampleId(profileId)) {
       return SAMPLE_LIFESTYLES.find(l => l.profile_id === profileId) || null;
     }
 

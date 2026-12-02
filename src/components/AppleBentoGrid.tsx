@@ -22,6 +22,7 @@ import { useAuth } from '../context/AuthContext';
 import { matchingService, type CompatibilityReport } from '../services/matchingService';
 import { verificationService } from '../services/verificationService';
 import { squadService, type SquadWithPartner } from '../services/squadService';
+import { isSampleId } from '../data/sampleData';
 import { profileService, type ProfileRow, type LifestyleRow } from '../services/profileService';
 import { supabase } from '../lib/supabase';
 import { playTap } from '../utils/soundEngine';
@@ -118,7 +119,7 @@ export const AppleBentoGrid: React.FC = () => {
       // Fetch discover candidates from live DB
       profileService.getDiscoverFeed('Pune', 0, 5).then(feed => {
         if (!isMounted) return;
-        const candidates = feed.filter(({ profile: p }) => p.id !== user.id);
+        const candidates = feed.filter(({ profile: p }) => p.id !== user.id && !isSampleId(p.id));
         if (candidates.length > 0) {
           const { profile: candidate, lifestyle } = candidates[0];
           if (isMounted) {
