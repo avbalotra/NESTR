@@ -1,5 +1,5 @@
 /**
- * NESTR Acoustic Sound Engine
+ * Tru-Nest Acoustic Sound Engine
  * Synthesizes ultra-responsive, organic micro-acoustics via the browser Web Audio API.
  * Zero external MP3 assets, zero network latency, zero bundle bloat.
  * Styled with restraint: soft low-pass filtering and exponential envelopes prevent harshness.

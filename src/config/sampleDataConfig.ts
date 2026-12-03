@@ -1,5 +1,5 @@
 /**
- * NESTR Pre-Launch Data Configuration
+ * Tru-Nest Pre-Launch Data Configuration
  *
  * ZERO FAKE DATA PRODUCTION POLICY:
  * In production, all discovery candidates and property listings query live Supabase tables.

@@ -78,7 +78,7 @@ export const CompatibilityPage: React.FC = () => {
         </div>
         <h2 className="text-2xl font-bold font-serif text-[#1C221F] tracking-[-0.03em] leading-[1.04] text-balance">Resident Profile Not Found</h2>
         <p className="text-xs sm:text-sm text-[#858C87] max-w-sm mt-2 mb-6 leading-relaxed font-sans tracking-apple-body">
-          The requested resident profile could not be retrieved from the database. NESTR only evaluates real registered profiles.
+          The requested resident profile could not be retrieved from the database. Tru-Nest only evaluates real registered profiles.
         </p>
         <Link
           to="/discover"

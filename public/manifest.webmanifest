@@ -1,7 +1,7 @@
 {
-  "name": "NESTR — Pune Flatmate & Rental OS",
-  "short_name": "nestr",
-  "description": "Pune flatmate discovery, live space walkthroughs, and post-move-in living operating system.",
+  "name": "Tru-Nest — Zero-Brokerage, Verified Co-Living & Flatmate Discovery",
+  "short_name": "Tru-Nest",
+  "description": "Tru-Nest — Pune flatmate discovery, live space walkthroughs, and post-move-in living operating system.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F8F7F3",

@@ -1,5 +1,5 @@
 /**
- * NESTR — Real Matching & Compatibility Engine
+ * Tru-Nest — Real Matching & Compatibility Engine
  *
  * Requirements:
  * - 100% deterministic calculation based on actual saved preferences.

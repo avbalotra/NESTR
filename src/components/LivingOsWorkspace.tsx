@@ -331,7 +331,7 @@ export const LivingOsWorkspace: React.FC<LivingOsWorkspaceProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCE7DC] text-[#345348] text-xs font-bold border border-[#345348]/20 mb-2">
               <Sparkles className="w-3.5 h-3.5 text-[#345348]" />
-              <span>Living OS · Active Flatmate Workspace</span>
+              <span>Tru-Nest Living OS · Active Flatmate Workspace</span>
             </div>
             <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C221F]">
               Shared Home Management
@@ -1011,7 +1011,7 @@ export const LivingOsWorkspace: React.FC<LivingOsWorkspaceProps> = ({
                 <div className="p-4 bg-[#F8F7F3] rounded-2xl border border-[#252B28]/10 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold uppercase tracking-wider text-[10px] text-[#345348]">
-                      NESTR Certified Move-In Record
+                      Tru-Nest Certified Move-In Record
                     </span>
                     <span className="font-mono text-[10px] text-[#5A6560]">
                       {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}

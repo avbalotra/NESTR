@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * NESTR 10.0 — Minimal Ambient Background
+ * Tru-Nest 10.0 — Minimal Ambient Background
  * Soft warm-ivory canvas with subtle airy lighting and restrained architectural elegance.
  */
 interface CinematicBackgroundProps {

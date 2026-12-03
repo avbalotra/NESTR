@@ -108,7 +108,7 @@ const ProfilePage: React.FC = () => {
         </div>
         <h2 className="text-2xl font-bold font-serif text-[#252B28]">Resident Profile Not Found</h2>
         <p className="text-xs sm:text-sm text-[#858C87] max-w-sm mt-2 mb-6 leading-relaxed">
-          The requested resident profile does not exist or has been removed. NESTR displays only verified registered accounts.
+          The requested resident profile does not exist or has been removed. Tru-Nest displays only verified registered accounts.
         </p>
         <Link
           to="/discover"

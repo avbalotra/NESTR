@@ -15,6 +15,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
+import BrandWordmark from '../components/BrandWordmark';
 import { authService } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
 
@@ -99,7 +100,7 @@ export const SignupPage: React.FC = () => {
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
-            alt="NESTR Minimal Living Space"
+            alt="Tru-Nest Minimal Living Space"
             className="w-full h-full object-cover object-center filter saturate-[0.85] contrast-[1.05]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#252B28]/85 via-[#252B28]/40 to-transparent" />
@@ -114,9 +115,7 @@ export const SignupPage: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                <span className="text-lg font-bold tracking-tight text-white font-display">
-                  NESTR
-                </span>
+                <BrandWordmark tone="dark" sizeClassName="text-lg" />
                 <span className="text-[10px] font-bold text-[#345348] bg-[#DCE7DC] px-2 py-0.5 rounded-full">
                   Pune
                 </span>

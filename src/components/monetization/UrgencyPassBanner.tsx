@@ -110,7 +110,7 @@ export const UrgencyPassBanner: React.FC<UrgencyPassBannerProps> = ({
             </div>
 
             <h3 className="text-base sm:text-lg font-serif font-bold text-[#14221E] leading-snug">
-              21-Day Urgency Pass · Close your lease 3x faster in {locality}
+              Tru-Nest 21-Day Urgency Pass · Close your lease 3x faster in {locality}
             </h3>
 
             {/* Perks Strip */}
@@ -151,7 +151,7 @@ export const UrgencyPassBanner: React.FC<UrgencyPassBannerProps> = ({
       <SandboxCheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
-        title="21-Day Urgency Pass"
+        title="Tru-Nest 21-Day Urgency Pass"
         amount={499}
         description={`Fast-track your flatmate search in ${locality}. Unlocks top-of-feed placement and direct contacts.`}
         perks={[

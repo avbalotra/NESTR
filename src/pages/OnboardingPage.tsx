@@ -448,7 +448,7 @@ export const OnboardingPage: React.FC = () => {
             </div>
             <div>
               <span className="text-xs font-bold tracking-wider uppercase text-[#345348] block">
-                NESTR Pune · Guided Match
+                Tru-Nest Pune · Guided Match
               </span>
               <span className="text-[11px] text-[#5A6560]">3-Step Lifestyle Profile</span>
             </div>

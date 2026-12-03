@@ -853,7 +853,7 @@ export const ExpressListRoomModal: React.FC<ExpressListRoomModalProps> = ({
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#345348]" />
                     <h4 className="text-xs font-bold text-[#14221E]">
-                      Select NESTR Trust Inspection Mode *
+                      Select Tru-Nest Trust Inspection Mode *
                     </h4>
                   </div>
 
@@ -875,7 +875,7 @@ export const ExpressListRoomModal: React.FC<ExpressListRoomModalProps> = ({
                         <span>Live 5-Min Video Call</span>
                       </div>
                       <p className={`text-[10px] leading-relaxed ${verificationMode === 'video_call' ? 'text-[#DCE7DC]' : 'text-[#858C87]'}`}>
-                        NESTR team joins a 5-min Google Meet / WhatsApp call to inspect room fixtures and approve your listing immediately.
+                        Tru-Nest team joins a 5-min Google Meet / WhatsApp call to inspect room fixtures and approve your listing immediately.
                       </p>
                     </button>
 
@@ -984,7 +984,7 @@ export const ExpressListRoomModal: React.FC<ExpressListRoomModalProps> = ({
 
                 <div>
                   <h3 className="text-xl font-serif text-[#243B35]">
-                    Listing Submitted to NESTR Verification Queue!
+                    Listing Submitted to Tru-Nest Verification Queue!
                   </h3>
                   <p className="text-xs text-[#5A6560] mt-1 max-w-md mx-auto">
                     Your {roomType} in {locality} is locked with zero-brokerage protection. It will be published live once inspection is completed.

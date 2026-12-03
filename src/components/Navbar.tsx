@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import BrandWordmark from './BrandWordmark';
 import { useAuth } from '../context/AuthContext';
 import GlassNavbar, { GlassNavbarProps } from './glass/GlassNavbar';
 import { preloadRoute } from '../utils/queryCache';
@@ -13,7 +14,7 @@ export interface FloatingHeroNavbarProps {
 }
 
 /**
- * Floating VisionOS / macOS Liquid Glass Capsule for NESTR Hero
+ * Floating VisionOS / macOS Liquid Glass Capsule for Tru-Nest Hero
  * Multi-layered specular glass: bg-[#F8F7F3]/78 backdrop-blur-2xl backdrop-saturate-[180%]
  * border border-[#252B28]/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.85),0_12px_36px_-8px_rgba(27,45,40,0.08)]
  */
@@ -55,7 +56,7 @@ export const FloatingHeroNavbar: React.FC<FloatingHeroNavbarProps> = ({ classNam
     <header
       className={`relative z-20 w-full max-w-4xl mx-auto rounded-full bg-[#14221E]/75 backdrop-blur-md border border-white/15 px-3 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between shadow-2xl transition-all ${className}`}
     >
-      {/* Brand: Editorial NESTR wordmark + Pune badge */}
+      {/* Brand: Editorial Tru-Nest wordmark + Pune badge */}
       <Link
         to="/"
         onClick={() => playTap()}
@@ -65,9 +66,7 @@ export const FloatingHeroNavbar: React.FC<FloatingHeroNavbarProps> = ({ classNam
           <BrandLogo size={16} theme="dark" />
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-xl font-serif text-[#F8F7F3] font-semibold tracking-tight leading-none lowercase">
-            nestr
-          </span>
+          <BrandWordmark tone="dark" sizeClassName="text-lg" />
           <span className="text-[9px] font-sans font-bold tracking-wider uppercase text-[#DCE7DC] bg-[#345348] px-2 py-0.5 rounded-full border border-white/10">
             Pune
           </span>

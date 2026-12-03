@@ -1,5 +1,5 @@
 /**
- * NESTR 8.0 — Supabase PostgreSQL Database Type Definitions
+ * Tru-Nest 8.0 — Supabase PostgreSQL Database Type Definitions
  * Complete schema definition for 13 public tables matching supabase/migrations/20261114000000_nestr_schema.sql
  */
 

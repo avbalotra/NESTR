@@ -1,5 +1,5 @@
 /**
- * NESTR 10.0 — Minimal Premium Component Library
+ * Tru-Nest 10.0 — Minimal Premium Component Library
  */
 
 export { GlassPanel } from './GlassPanel';

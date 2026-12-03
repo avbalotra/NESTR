@@ -654,7 +654,7 @@ export const DiscoverPage: React.FC = () => {
                 : `You've reviewed all profiles for this filter`}
             </h3>
             <p className="text-xs sm:text-sm text-[#858C87] mt-2 mb-4 leading-relaxed max-w-md mx-auto">
-              NESTR operates strictly with authentic registered humans. We never simulate dummy profiles to appear busy. Try expanding your search to neighboring Pune micro-corridors or verify your campus/work badge.
+              Tru-Nest operates strictly with authentic registered humans. We never simulate dummy profiles to appear busy. Try expanding your search to neighboring Pune micro-corridors or verify your campus/work badge.
             </p>
 
             {/* Quick Micro-Corridor Switch Pills */}

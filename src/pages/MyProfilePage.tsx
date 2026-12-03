@@ -456,7 +456,7 @@ const MyProfilePage: React.FC = () => {
                               : 'bg-amber-50 text-amber-800 border-amber-200'
                           }`}
                         >
-                          {isLive ? 'Live on NESTR' : 'Inspection In Progress'}
+                          {isLive ? 'Live on Tru-Nest' : 'Inspection In Progress'}
                         </span>
                       </div>
                       <p className="text-xs text-[#5A6560] mt-0.5">
@@ -535,7 +535,7 @@ const MyProfilePage: React.FC = () => {
                       </p>
                     </div>
 
-                    {/* Stage 4: Live on NESTR */}
+                    {/* Stage 4: Live on Tru-Nest */}
                     <div className={`p-3.5 rounded-2xl border space-y-1 ${
                       isLive
                         ? 'bg-[#DCE7DC]/50 border-[#345348]/25'
@@ -549,7 +549,7 @@ const MyProfilePage: React.FC = () => {
                         }`}>
                           {isLive ? '✓' : '4'}
                         </div>
-                        <span>4. Live on NESTR</span>
+                        <span>4. Live on Tru-Nest</span>
                       </div>
                       <p className="text-[10px] text-[#5A6560] pl-7">
                         {isLive ? 'Discover & Explore Active' : 'Awaiting trust inspection'}
@@ -724,7 +724,7 @@ const MyProfilePage: React.FC = () => {
               </p>
             </div>
 
-            {/* NESTR Trust & Identity Verification Card */}
+            {/* Tru-Nest Trust & Identity Verification Card */}
             <TrustVerificationCard
               userId={user?.id || ''}
               initialStatus={profile?.verification_status}

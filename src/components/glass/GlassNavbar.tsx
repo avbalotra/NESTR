@@ -19,6 +19,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
+import BrandWordmark from '../BrandWordmark';
 import { useAuth } from '../../context/AuthContext';
 import { NotificationBell } from '../NotificationCenter';
 import { messagingService } from '../../services/messagingService';
@@ -115,9 +116,7 @@ export const GlassNavbar: React.FC<GlassNavbarProps> = ({
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-[#1C221F] leading-none font-display">
-                NESTR
-              </span>
+              <BrandWordmark tone="light" sizeClassName="text-base" />
               <span className="text-[10px] font-semibold text-[#345348] bg-[#DCE7DC] px-2 py-0.5 rounded-full border border-[#345348]/15">
                 Pune
               </span>
